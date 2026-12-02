@@ -1,4 +1,4 @@
-# 24 Little Gifts from Gogl · შენთვის (For you)
+# Gogl’s 24 Little Surprises · შენთვის (For you · Für dich)
 
 ## Run locally
 Extract the ZIP. Keep index.html and content.js together. Open index.html in Chrome, Edge or another modern browser. No installation, build or backend is needed. Alternatively use VS Code Live Server.

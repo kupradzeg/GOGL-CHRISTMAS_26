@@ -4,12 +4,12 @@
 const CALENDAR = {
   year: 2026,
   timeZone: 'Europe/Berlin',
-  name: '24 Little Gifts from Gogl',
+  name: 'Gogl’s 24 Little Surprises',
   transliteration: 'შენთვის · Shentvis',
-  meaning: 'For you',
+  meaning: 'For you · Für dich',
   firstDate: '2026-10-06',
-  greeting: 'A little December surprise for you. Solve a tiny riddle, open a gift and discover what Gogl has prepared today.',
-  signature: 'A little bit of Georgia, a little bit of Gogl. ♡',
+  greeting: 'A little Digital Adventskalender for Technically German Gogo, who has become very special to one Georgian Guy, well-known for promising Khinkalis.',
+  signature: 'Because it is better late than never Momo ♡',
   // Set to a number 0–24 to test locally. Set back to null before publishing.
   previewDay: null,
   specialDays: [6, 10, 16, 24]
@@ -18,8 +18,8 @@ const CALENDAR = {
 // All questions below are editable. Answers must be integers.
 // These are starter riddles; replace them with your own memories whenever you like.
 const QUESTIONS = {
-  1: { text: 'On which day of October did we go on our first date?', answer: 6, hint: 'Think back to the beginning of October.' },
-  2: { text: 'On which day of November did we officially become a couple?', answer: 10, hint: 'A nice round number.' },
+  1: { text: 'On which day of October did we go on our first date?', answer: 6, hint: 'I do really hope you will not really need any hints here Momo.' },
+  2: { text: 'On which day of November Chinese baker decide to turn us into a couple?', answer: 10, hint: 'I would rate you with the same number in a scale of 10 (CHEESE).' },
   3: { text: 'How many sides does a triangle have?', answer: 3, hint: 'Three corners.' },
   4: { text: 'How many letters are in your nickname for me?', answer: 4, hint: 'Gogl!' },
   5: { text: 'How many fingers are on one hand, including the thumb?', answer: 5, hint: 'Give me a high five.' },
@@ -46,18 +46,21 @@ const QUESTIONS = {
 
 const DAYS = {
   1: {
-    title: 'A slightly late beginning',
+    title: 'The season begins with you',
     blocks: [
-      { type: 'note', text: 'You made me an Advent calendar, so I wanted to make a little something for you too. My timing might not be perfect, but I hope this makes December a bit more fun.' },
-      { type: 'georgian', word: 'გამარჯობა', pronunciation: 'gamarjoba', meaning: 'Hello', text: 'A little Georgian word to start our December.' }
+      { type: 'note', text: '**Gamarjoba, Momo.**Consider today your lucky day: the very same Georgian guy who robbed you of a full 8 hours of sleep last night also happens to be the guy dropping two digital "gifts" in your lap today. Yes, I’m starting a day or two late-but every door behind this was built with you in mind, and aside from helping with the front-end, I made sure zero AI slop touched anything inside.\n\nFifty-seven days have already passed since we started getting to know each other ^_^. Yet my overthinking brain is convinced that getting to know someone never actually finishes-because we’ll keep growing together, evolving as individuals, inspiring each other, and becoming slightly new people from time to time. And honestly, isn’t that the whole beauty of this *RelationSheep* thing? (Or is it *ship*? 🐑🚢)\n\nThink of this little corner of the internet as proof of that. For the next 24 days, my overthinking thoughts and random ideas won’t just live in our WhatsApp chats, IG DMs, or Live talks-they’ll live right here, immortalized forever in my GitHub repository (IKR, so cuuuuuteeeee).' },
+      { type: 'georgian', word: 'გამარჯობა', pronunciation: 'gamarjoba', meaning: 'Hello · Hallo', text: 'A little Georgian greeting for the beginning of our December.' },
+      { type: 'song', title: 'Today’s soundtrack', artist: 'One song for two heads overthinking', url: 'https://open.spotify.com/intl-de/track/31L9yLXSj6LpCFupyMV6CR?si=a959b8b85e6a4213', text: 'First song for a good reason that made it to the first day of Calendar during selection process.' },
+      { type: 'quote', text: 'One Tiny corner of the internet and 24 days of questionable ideas that somehow felt worth saving.', author: 'Gogl, from the overthinking department' }
     ]
   },
   2: {
-    title: 'Good things come in twos',
+    title: 'It Takes Two',
     blocks: [
-      { type: 'fact', text: 'Two is the only even prime number.' },
-      { type: 'song', title: 'Better Together', artist: 'Jack Johnson', url: 'https://open.spotify.com/search/Better%20Together%20Jack%20Johnson', text: 'A little something to listen to today.' },
-      { type: 'note', text: 'Two months since our first date, almost. I’m really glad we met.' }
+      { type: 'fact', text: 'Almost all modern PCs function in base 2 (Binary).' },
+      { type: 'song', title: 'The One That You Call', artist: 'Mackenzy Mackay', url: 'https://open.spotify.com/track/1PFuaoILEU4zpI0yWQs2A9', text: 'She was the one that shared this song with me.' },
+      { type: 'georgian', word: 'საქართველო', pronunciation: 'Sakartvelo', meaning: 'Georgia', text: 'The name Georgia uses for itself-pronounced “Sakartvelo.”' },
+      { type: 'note', text: '**Buongiorno, Principessa!** It’s no secret that these notes are going to include a fair amount of cheesy text-but if my sources are right, you handle lactose pretty well, so that shouldn’t be an issue. Plus, you love to read, and I love putting my thoughts into writing, so as a great French philosopher would say: *Voilà.*\n\n2 isn’t a bad number, right? After all, it’s the exact number of people it took to bring us to where we are today. Of course, we should still give credit to the supporting cast: the weather man who timed the rain on just the right day and gave us clear skies on our first date, the Chinese Baker, the random DB staff handing out flowers, and everyone else who played a cameo.\n\nIt’s honestly every time giving me feeling of excitement how, even with full-time jobs, busy schedules, and life constantly happening in the background, when you genuinely want to make someone happy, you always find a way to show up. And the best part is that it doesn’t even have to be something huge. How could I ever forget Momo showing up at my place with surprise ingredients just to cook the quesadillas I had randomly mentioned a few days earlier? Or the girl willing to sacrifice her precious sleep just to spend a little extra time together-or the one who put together an entire *Adventskalender* for a guy she’s barely known for two months? (As my friend from Nuremberg Hbf would say: *“Das crazy, Digga.”*)\n\nFrom my point of view, life is simply too short to keep all of this locked inside my head. It’s too short to meet someone like you and hold back just because it’s only been two months, and too short not to give whatever we’re building a real chance to grow. Time flies, and human nature has a sneaky way of making us take good things for granted. Maybe one of us-or both of us-will fall into that trap every now and then, and that’s okay, as long as we always find our way back to noticing the little things.\n\nHonestly, I’m just really glad our paths crossed when they did-and I’m proud of the effort we’re both quietly putting into this, even between shift schedules, tired eyes, and upcoming plans. Whether it’s surprise quesadillas in the kitchen or little digital doors like these,I have a very good feeling about where this story is heading. Gaumarjos to the next chapter Principessa.' }
     ]
   },
   // Add day 3 and later here. Example: copy the commented template below.
