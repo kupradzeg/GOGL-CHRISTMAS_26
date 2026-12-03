@@ -93,6 +93,49 @@ dialog h2{font-size:2.35rem}
 @keyframes letter-rise{0%{transform:translateY(15px)}100%{transform:translateY(-22px) rotate(-1deg)}}
 @keyframes heart-pop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.celebration-piece{display:none}.gift-unlocked{animation:none}.gift-reveal{display:none}}
+.block.pet{padding-top:10px}
+.cow-pet{max-width:380px;margin:12px auto 4px;padding:15px 16px 18px;text-align:center;border:1px solid #d8cdbb;border-radius:16px;background:linear-gradient(180deg,#f4eee1 0%,#fffaf0 100%);box-shadow:0 7px 20px #70604a12}
+.cow-name{margin:0 0 4px;font:1.55rem/1.2 "Playfair Display",Georgia,serif;color:var(--red)}
+.cow-caption{margin:0 0 5px;color:var(--muted);font-size:.82rem}
+.cow-stage{position:relative;max-width:280px;margin:0 auto}
+.cow-art-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.cow-art{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 92%;animation:cow-breathe 3s ease-in-out infinite}
+.cow-art .cow-tail{transform-box:fill-box;transform-origin:10% 10%;animation:cow-tail 2.4s ease-in-out infinite}
+.cow-art .cow-flower{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .3s}
+.cow-art.brushed .cow-flower{opacity:1;transform:scale(1)}
+.cow-art.brushed .cow-fringe{filter:drop-shadow(0 0 5px #ffe58c)}
+.cow-art .cow-crown{opacity:0;transform:translateY(10px) scale(.5);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .25s}
+.cow-art.crowned .cow-crown{opacity:1;transform:translateY(0) scale(1)}
+.cow-art.chewing .cow-mouth{transform-box:fill-box;transform-origin:center;animation:cow-chew .28s ease-in-out 3}
+.cow-art-button:hover .cow-art{filter:drop-shadow(0 5px 5px #a64d5022)}
+.cow-art-button:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:16px}
+.cow-art.wiggling{animation:cow-wiggle .55s ease-in-out}
+.cow-art.dancing{animation:cow-dance 1.4s ease-in-out 2}
+.cow-speech{position:absolute;top:7%;right:3%;z-index:2;padding:5px 10px;border:1px solid #d8cdbb;border-radius:14px;background:#fffaf0;color:var(--red);font-weight:700;box-shadow:0 3px 8px #70604a18;animation:speech-pop .25s ease-out}
+.cow-khinkali-flight{position:absolute;left:48%;top:60%;z-index:2;font-size:1.8rem;pointer-events:none;animation:khinkali-feed 1.2s ease-in forwards}
+.cow-khinkali{display:block;width:40px;height:40px;filter:drop-shadow(0 2px 2px #5a392744)}
+.cow-kiss{position:absolute;left:50%;top:55%;z-index:2;font-size:1.4rem;pointer-events:none;animation:cow-kiss .9s ease-out forwards}
+.cow-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:3px}
+.cow-controls button{font:600 .82rem "Nunito",sans-serif;border:1px solid #c9bba5;border-radius:20px;padding:8px 12px;background:#fffaf0;color:var(--ink);cursor:pointer}
+.cow-controls button:hover:not(:disabled){background:#f1e4d4;transform:translateY(-1px)}
+.cow-controls button:disabled{opacity:.55;cursor:not-allowed}
+.cow-meter{margin:8px 0 0}
+.cow-meter-label{color:var(--muted);font-size:.72rem}
+.cow-hearts{display:flex;justify-content:center;gap:7px;margin-top:3px}
+.cow-heart{color:#d8cdbb;font-size:1.35rem;line-height:1}
+.cow-heart.filled{color:var(--red);animation:cow-heart-pop .3s ease-out}
+.cow-status{min-height:1.45em;margin:10px 0 0;color:var(--muted);font-size:.82rem}
+@keyframes cow-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cow-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+@keyframes cow-wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-4deg) scale(1.02)}65%{transform:rotate(4deg) scale(1.02)}}
+@keyframes cow-dance{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-12px) rotate(-8deg)}45%{transform:translateY(0) rotate(8deg)}70%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes cow-chew{50%{transform:scaleY(.55)}}
+@keyframes cow-heart-pop{50%{transform:scale(1.45)}}
+@keyframes speech-pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes khinkali-feed{0%{transform:translate(0,25px) scale(.7) rotate(-25deg);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(12px,-58px) scale(.35) rotate(30deg);opacity:0}}
+@keyframes cow-kiss{0%{transform:translate(0,15px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(var(--kiss-x),-65px) scale(1.3);opacity:0}}
+@media(max-width:550px){.cow-pet{padding:13px 10px 15px}.cow-stage{max-width:250px}}
+@media(prefers-reduced-motion:reduce){.cow-art,.cow-art .cow-tail,.cow-khinkali-flight,.cow-kiss,.cow-speech{animation:none!important}.cow-art.wiggling,.cow-art.dancing{transform:none}}
 </style>
 <script src="content.js" defer></script>
 </head>
@@ -118,8 +161,98 @@ const $=id=>document.getElementById(id);
 if(typeof CALENDAR==='undefined'||typeof DAYS==='undefined'||typeof QUESTIONS==='undefined'){$('calendar').textContent='The calendar content could not be loaded. Please check content.js.';return;}
 const cfg=CALENDAR, days=DAYS, modal=$('modal');
 const key=`gogl-gifts-solved-${cfg.year}`;let opened=new Set();if(cfg.previewDay===null){try{opened=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}}
-const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover'};
+const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend'};
 function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
+function renderPet(parent){
+ const card=el('div','cow-pet');
+ const name=el('p','cow-name','Meet Momo');
+ const caption=el('p','cow-caption','Three little acts of care unlock Momo’s happy dance.');
+ const stage=el('div','cow-stage');
+ const petButton=el('button','cow-art-button');
+ petButton.type='button';petButton.setAttribute('aria-label','Pet Momo the Highland cow');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','cow-art');svg.setAttribute('viewBox','0 0 240 200');svg.setAttribute('aria-hidden','true');
+ const draw=(tag,attrs)=>{const shape=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([key,value])=>shape.setAttribute(key,value));svg.append(shape);return shape;};
+ const createKhinkali=()=>{
+  const dumpling=el('span','cow-khinkali-flight');dumpling.setAttribute('aria-hidden','true');
+  const art=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  art.setAttribute('class','cow-khinkali');art.setAttribute('viewBox','0 0 40 40');
+  const shape=(tag,attrs)=>{const part=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([key,value])=>part.setAttribute(key,value));art.append(part);};
+  shape('path',{d:'M20 3 C18 8 15 10 11 13 C4 18 5 29 11 34 C16 39 24 39 29 34 C35 29 36 18 29 13 C25 10 22 8 20 3Z',fill:'#f3dfb8',stroke:'#9a6740','stroke-width':2,'stroke-linejoin':'round'});
+  shape('path',{d:'M9 25 C14 21 26 21 31 25 C30 31 26 35 20 36 C14 35 10 31 9 25Z',fill:'#d9a96f',opacity:'.45'});
+  shape('path',{d:'M20 5 Q18 13 11 20 M20 5 Q20 14 18 22 M20 5 Q23 14 22 22 M20 5 Q26 13 29 20',fill:'none',stroke:'#b27a4d','stroke-width':1.5,'stroke-linecap':'round'});
+  shape('path',{d:'M16 10 Q18 9 20 5 Q22 9 24 10',fill:'none',stroke:'#9a6740','stroke-width':1.4,'stroke-linecap':'round'});
+  dumpling.append(art);return dumpling;
+ };
+ draw('ellipse',{cx:120,cy:180,rx:72,ry:9,fill:'#71604a',opacity:'.12'});
+ draw('path',{d:'M174 131 C198 130 203 148 193 159',fill:'none',stroke:'#9d5938','stroke-width':9,'stroke-linecap':'round',class:'cow-tail'});
+ draw('path',{d:'M190 154 Q204 155 201 168 Q192 171 187 163Z',fill:'#9d5938'});
+ draw('rect',{x:70,y:139,width:22,height:37,rx:10,fill:'#985635'});
+ draw('rect',{x:148,y:139,width:22,height:37,rx:10,fill:'#985635'});
+ draw('path',{d:'M69 164h23v10q0 5-6 5H75q-6 0-6-5zM147 164h23v10q0 5-6 5h-11q-6 0-6-5z',fill:'#54483e'});
+ draw('ellipse',{cx:120,cy:137,rx:67,ry:39,fill:'#b66b43'});
+ draw('ellipse',{cx:60,cy:84,rx:24,ry:11,transform:'rotate(-24 60 84)',fill:'#b66b43'});
+ draw('ellipse',{cx:180,cy:84,rx:24,ry:11,transform:'rotate(24 180 84)',fill:'#b66b43'});
+ draw('ellipse',{cx:60,cy:84,rx:12,ry:5,transform:'rotate(-24 60 84)',fill:'#e5a078'});
+ draw('ellipse',{cx:180,cy:84,rx:12,ry:5,transform:'rotate(24 180 84)',fill:'#e5a078'});
+ draw('path',{d:'M83 69 C67 60 67 43 79 35 C82 47 91 47 99 57Z',fill:'#f2e7cb',stroke:'#cbbb97','stroke-width':2});
+ draw('path',{d:'M157 57 C165 47 174 47 177 35 C189 43 189 60 173 69Z',fill:'#f2e7cb',stroke:'#cbbb97','stroke-width':2});
+ draw('ellipse',{cx:120,cy:101,rx:64,ry:61,fill:'#b66b43'});
+ draw('path',{d:'M58 91 C54 54 75 37 103 38 C121 24 149 34 162 44 C183 49 188 72 181 94 C169 84 164 83 155 75 C147 89 135 84 127 72 C119 88 106 86 98 74 C89 90 76 86 69 98Z',fill:'#c77b4e',class:'cow-fringe'});
+ draw('ellipse',{cx:82,cy:71,rx:13,ry:16,fill:'#d28a5b',class:'cow-fringe'});
+ draw('ellipse',{cx:104,cy:62,rx:14,ry:18,fill:'#d28a5b',class:'cow-fringe'});
+ draw('ellipse',{cx:128,cy:61,rx:15,ry:18,fill:'#d28a5b',class:'cow-fringe'});
+ draw('ellipse',{cx:153,cy:69,rx:14,ry:17,fill:'#d28a5b',class:'cow-fringe'});
+ draw('circle',{cx:165,cy:83,r:5,fill:'#f6c6d6',class:'cow-flower'});
+ draw('circle',{cx:165,cy:73,r:5,fill:'#f6c6d6',class:'cow-flower'});
+ draw('circle',{cx:175,cy:78,r:5,fill:'#f6c6d6',class:'cow-flower'});
+ draw('circle',{cx:171,cy:88,r:5,fill:'#f6c6d6',class:'cow-flower'});
+ draw('circle',{cx:160,cy:78,r:5,fill:'#f6c6d6',class:'cow-flower'});
+ draw('circle',{cx:168,cy:80,r:3.5,fill:'#e5bd68',class:'cow-flower'});
+ draw('path',{d:'M101 49 L104 29 L114 41 L121 23 L129 41 L140 29 L142 49 Z',fill:'#e9cf73',stroke:'#a64d50','stroke-width':2,'stroke-linejoin':'round',class:'cow-crown'});
+ draw('rect',{x:101,y:47,width:41,height:6,rx:2,fill:'#e9cf73',stroke:'#a64d50','stroke-width':1.5,class:'cow-crown'});
+ draw('ellipse',{cx:97,cy:104,rx:4,ry:5,fill:'#3d302a'});
+ draw('ellipse',{cx:143,cy:104,rx:4,ry:5,fill:'#3d302a'});
+ draw('ellipse',{cx:78,cy:123,rx:10,ry:6,fill:'#e8a28b',opacity:'.65'});
+ draw('ellipse',{cx:162,cy:123,rx:10,ry:6,fill:'#e8a28b',opacity:'.65'});
+ draw('ellipse',{cx:120,cy:128,rx:44,ry:28,fill:'#efd0b2'});
+ draw('ellipse',{cx:107,cy:126,rx:3.5,ry:4.5,fill:'#725148'});
+ draw('ellipse',{cx:133,cy:126,rx:3.5,ry:4.5,fill:'#725148'});
+ draw('path',{d:'M112 140 Q120 147 128 140',fill:'none',stroke:'#725148','stroke-width':2,'stroke-linecap':'round',class:'cow-mouth'});
+ petButton.append(svg);stage.append(petButton);
+ const speech=el('span','cow-speech');speech.hidden=true;speech.setAttribute('aria-hidden','true');
+ stage.append(speech);
+ const controls=el('div','cow-controls');
+ const brushAction=el('button','','Brush her fringe');brushAction.type='button';
+ const feedAction=el('button','','Feed her');feedAction.type='button';feedAction.setAttribute('aria-label','Feed Momo khinkalis');
+ const surpriseAction=el('button','','Surprise me');surpriseAction.type='button';
+ const crownAction=el('button','','Crown Momo');crownAction.type='button';
+ const kissAction=el('button','','Send kisses');kissAction.type='button';
+ const danceAction=el('button','','Happy dance');danceAction.type='button';danceAction.disabled=true;
+ controls.append(brushAction,feedAction,surpriseAction,crownAction,kissAction,danceAction);
+ const meter=el('div','cow-meter');meter.setAttribute('role','meter');meter.setAttribute('aria-label','Momo’s happiness');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','3');
+ const meterLabel=el('div','cow-meter-label','Happy hearts');const hearts=el('div','cow-hearts');hearts.setAttribute('aria-hidden','true');
+ const heartNodes=[];for(let i=0;i<3;i++){const heart=el('span','cow-heart','♡');hearts.append(heart);heartNodes.push(heart);}
+ meter.append(meterLabel,hearts);
+ const status=el('p','cow-status','');status.setAttribute('aria-live','polite');
+ const stateKey=`gogl-highland-momo-${cfg.year}`;let careCount=0,fringeBrushed=false,crowned=false,canSave=true;
+ try{const saved=JSON.parse(localStorage.getItem(stateKey)||'null');if(saved&&Number.isInteger(saved.careCount))careCount=Math.max(0,Math.min(3,saved.careCount));fringeBrushed=!!(saved&&saved.fringeBrushed);crowned=!!(saved&&saved.crowned);}catch{canSave=false;}
+ if(fringeBrushed)svg.classList.add('brushed');if(crowned)svg.classList.add('crowned');
+ if(crowned)crownAction.textContent='Take off crown';
+ const updateMeter=()=>{meter.setAttribute('aria-valuenow',String(careCount));heartNodes.forEach((heart,index)=>{heart.textContent=index<careCount?'♥':'♡';heart.classList.toggle('filled',index<careCount);});danceAction.disabled=careCount<3;};
+ const saveState=()=>{try{localStorage.setItem(stateKey,JSON.stringify({careCount,fringeBrushed,crowned}));canSave=true;return true;}catch{canSave=false;return false;}};
+ const showSpeech=words=>{speech.textContent=words;speech.hidden=false;clearTimeout(speech.timer);speech.timer=setTimeout(()=>{speech.hidden=true;},1100);};
+ const animate=(className,duration=1600)=>{svg.classList.remove(className);void svg.getBoundingClientRect();svg.classList.add(className);setTimeout(()=>svg.classList.remove(className),duration);};
+ const care=message=>{if(careCount<3)careCount++;updateMeter();const saved=saveState();status.textContent=careCount===3?`${message} Her happy dance is unlocked!`:message;if(!saved)status.textContent+=' Her progress may not be saved on this browser.';};
+ petButton.addEventListener('click',()=>{animate('wiggling');showSpeech('MOO!');care('Momo gives you a happy little moo. ♡');});
+ brushAction.addEventListener('click',()=>{fringeBrushed=true;svg.classList.add('brushed');animate('wiggling');showSpeech('So fluffy!');care('Momo’s fringe is looking fabulous. ✨');});
+ feedAction.addEventListener('click',()=>{for(let i=0;i<3;i++){const khinkali=createKhinkali();khinkali.style.animationDelay=`${i*.12}s`;stage.append(khinkali);khinkali.addEventListener('animationend',()=>khinkali.remove(),{once:true});setTimeout(()=>khinkali.remove(),1600);}animate('chewing');showSpeech('I LOVE KHINKALIS!');care('“I love khinkalis!” says Momo, between happy munches. ♡');});
+ surpriseAction.addEventListener('click',()=>{animate('wiggling');showSpeech('Menatrebi! ♡');care('მენატრები — Menatrebi: “I miss you!” ♡');});
+ crownAction.addEventListener('click',()=>{crowned=!crowned;svg.classList.toggle('crowned',crowned);crownAction.textContent=crowned?'Take off crown':'Crown Momo';const saved=saveState();animate('wiggling');showSpeech(crowned?'Royal Momo!':'Back to fluffy Momo!');status.textContent=crowned?'Momo is ready for her royal portrait. 👑':'Back to her cozy fluffy look. ♡';if(!saved)status.textContent+=' The crown choice may not be saved on this browser.';});
+ kissAction.addEventListener('click',()=>{for(let i=0;i<5;i++){const kiss=el('span','cow-kiss',i%2?'♡':'♥');kiss.style.setProperty('--kiss-x',`${-60+Math.random()*120}px`);stage.append(kiss);kiss.addEventListener('animationend',()=>kiss.remove(),{once:true});setTimeout(()=>kiss.remove(),1000);}showSpeech('Mwah!');care('Momo got a little shower of kisses. ♡');});
+ danceAction.addEventListener('click',()=>{if(danceAction.disabled)return;animate('dancing',3000);showSpeech('Ringa Ringa!');celebrate();status.textContent='Ringa Ringa! ♡';});
+ updateMeter();card.append(name,caption,stage,controls,meter,status);parent.append(card);
+}
 function safeURL(value,photo=false){if(typeof value!=='string'||!value.trim())return null;try{const u=new URL(value,location.href);if(u.protocol==='https:'||u.protocol==='http:'||(photo&&u.protocol==='file:'&&location.protocol==='file:'))return u.href;}catch{}return null;}
 function dateParts(now=new Date()){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:cfg.timeZone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));}
 function available(now=new Date()){if(Number.isInteger(cfg.previewDay))return Math.max(0,Math.min(24,cfg.previewDay));const {year,month,day}=dateParts(now);if(year<cfg.year||(year===cfg.year&&month<12))return 0;if(year>cfg.year)return 24;return Math.min(24,day);}
@@ -134,6 +267,7 @@ else if(type==='quote'){addText(s,b.text);if(b.author)s.append(el('div','artist'
 else if(type==='photo'){const url=safeURL(b.src,true);if(url){const figure=el('figure');const img=el('img');img.src=url;img.alt=b.alt||'A little memory';img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('p','placeholder','This photo could not be loaded.')));figure.append(img);if(b.caption)figure.append(el('figcaption','',b.caption));s.append(figure);}addText(s,b.text);}
 else if(type==='georgian'){const word=el('div','georgian-word',b.word||'');word.lang='ka';s.append(word);if(b.pronunciation)s.append(el('div','artist',b.pronunciation));if(b.meaning)s.append(el('strong','',b.meaning));addText(s,b.text);}
 else if(type==='link'){addText(s,b.text);addLink(s,b.url,b.title||'Open ↗');}
+else if(type==='pet'){addText(s,b.text);renderPet(s);}
 else {if(b.title)s.append(el('strong','',b.title));addText(s,b.text);}return s;}
 function celebrate(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#a64d50','#d6bd6a','#93a98c','#e7b3a7','#fffaf0'];const rect=$('modal').getBoundingClientRect();const originX=rect.left+rect.width/2;const originY=rect.top+Math.min(180,rect.height*.35);for(let i=0;i<34;i++){const piece=el('span','celebration-piece');piece.style.left=`${originX}px`;piece.style.top=`${originY}px`;piece.style.background=colors[i%colors.length];piece.style.width=i%4===0?'5px':'8px';piece.style.height=i%4===0?'9px':'12px';piece.style.setProperty('--confetti-x',`${-210+Math.random()*420}px`);piece.style.setProperty('--confetti-y',`${100+Math.random()*230}px`);piece.style.setProperty('--confetti-r',`${-720+Math.random()*1440}deg`);piece.style.animationDelay=`${.18+Math.random()*.2}s`;document.body.append(piece);piece.addEventListener('animationend',()=>piece.remove(),{once:true});}}
 function reveal(n,newlySolved=false){const body=$('dayBody');body.replaceChildren();$('dayTitle').textContent=days[n].title||'A little surprise';if(newlySolved){const reveal=el('div','gift-reveal');const envelope=el('div','envelope');envelope.append(el('div','envelope-letter'),el('div','envelope-flap'),el('div','envelope-heart','♡'));reveal.append(envelope);body.append(reveal);body.append(el('p','gift-unlocked','Unlocked—just for you. ✧'));celebrate();}days[n].blocks.forEach(b=>body.append(renderBlock(b)));opened.add(n);if(cfg.previewDay===null){try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}}refresh(true);}

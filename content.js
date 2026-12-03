@@ -11,7 +11,7 @@ const CALENDAR = {
   greeting: 'A little Digital Adventskalender for Technically German Gogo, who has become very special to one Georgian Guy, well-known for promising Khinkalis.',
   signature: 'Because it is better late than never Momo ♡',
   // Set to a number 0–24 to test locally. Set back to null before publishing.
-  previewDay: null,
+  previewDay: 4,
   specialDays: [6, 10, 16, 24]
 };
 
@@ -21,7 +21,7 @@ const QUESTIONS = {
   1: { text: 'On which day of October did we go on our first date?', answer: 6, hint: 'I do really hope you will not really need any hints here Momo.' },
   2: { text: 'On which day of November Chinese baker decide to turn us into a couple?', answer: 10, hint: 'I would rate you with the same number in a scale of 10 (CHEESE).' },
   3: { text: 'Time to learn something new about Gogl, Momo. Which of these is his favorite band?\n\n1. Green Day\n2. Foo Fighters\n3. Linkin Park\n4. System of a Down\n5. Evanescence', answer: 3, hint: 'Here’s a little hint to get you One Step Closer. 😉' },
-  4: { text: 'How many letters are in your nickname for me?', answer: 4, hint: 'Gogl!' },
+  4: { text: 'How many Momos are on your cheer-up team now?', answer: 2, hint: 'One is fluffy, and one lives in this calendar.' },
   5: { text: 'How many fingers are on one hand, including the thumb?', answer: 5, hint: 'Give me a high five.' },
   6: { text: 'How many full months passed between October 6 and December 6?', answer: 2, hint: 'October to December.' },
   7: { text: 'How many days are in a week?', answer: 7, hint: 'Monday through Sunday.' },
@@ -92,6 +92,37 @@ const DAYS = {
         src: 'photos/3.jpg',
         alt: 'A meme about Gogl getting excited when Momo asks to take a photo together.',
         caption: 'Based on real facts.'
+      }
+    ]
+  },
+  4: {
+    title: 'Enjoy Your Friday',
+    blocks: [
+      {
+        type: 'note',
+        text: '**Hope You we had good time yesterday and there were no technical difficulties with redeeming your voucher. Pretty sure you wake up again earlier than me, so have fun with your digital companion until I am in a bed potato mode.**'
+      },
+      {
+        type: 'song',
+        title: 'Today’s Georgian soundtrack',
+        url: 'https://open.spotify.com/intl-de/track/2J6UMhZNuwnPBP8lmU9Pz3?si=d8b470c1c43940c8',
+        text: 'Hope U Like It'
+      },
+      {
+        type: 'georgian',
+        word: 'შემომეჭამა',
+        pronunciation: 'shemomechama',
+        meaning: '“I accidentally ate it” · “I ended up eating it all”',
+        text: ' Georgian word for when something was so tasty that you somehow ate it all before you even meant to.'
+      },
+      {
+        type: 'note',
+        text: '**A little Momo note ♡** You can always find this digital Momo here whenever you feel like you need a tiny cheer-up. Now you have your fluffy Momo and your digital Momo, too.'
+      },
+      {
+        type: 'pet',
+        label: 'Momo’s little Highland corner',
+        text: 'She also dances pretty well ;)'
       }
     ]
   }
