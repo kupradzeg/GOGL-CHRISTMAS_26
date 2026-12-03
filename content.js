@@ -20,7 +20,7 @@ const CALENDAR = {
 const QUESTIONS = {
   1: { text: 'On which day of October did we go on our first date?', answer: 6, hint: 'I do really hope you will not really need any hints here Momo.' },
   2: { text: 'On which day of November Chinese baker decide to turn us into a couple?', answer: 10, hint: 'I would rate you with the same number in a scale of 10 (CHEESE).' },
-  3: { text: 'How many sides does a triangle have?', answer: 3, hint: 'Three corners.' },
+  3: { text: 'Time to learn something new about Gogl, Momo. Which of these is his favorite band?\n\n1. Green Day\n2. Foo Fighters\n3. Linkin Park\n4. System of a Down\n5. Evanescence', answer: 3, hint: 'Here’s a little hint to get you One Step Closer. 😉' },
   4: { text: 'How many letters are in your nickname for me?', answer: 4, hint: 'Gogl!' },
   5: { text: 'How many fingers are on one hand, including the thumb?', answer: 5, hint: 'Give me a high five.' },
   6: { text: 'How many full months passed between October 6 and December 6?', answer: 2, hint: 'October to December.' },
@@ -63,22 +63,36 @@ const DAYS = {
       { type: 'note', text: '**Buongiorno, Principessa!** It’s no secret that these notes are going to include a fair amount of cheesy text-but if my sources are right, you handle lactose pretty well, so that shouldn’t be an issue. Plus, you love to read, and I love putting my thoughts into writing, so as a great French philosopher would say: *Voilà.*\n\n2 isn’t a bad number, right? After all, it’s the exact number of people it took to bring us to where we are today. Of course, we should still give credit to the supporting cast: the weather man who timed the rain on just the right day and gave us clear skies on our first date, the Chinese Baker, the random DB staff handing out flowers, and everyone else who played a cameo.\n\nIt’s honestly every time giving me feeling of excitement how, even with full-time jobs, busy schedules, and life constantly happening in the background, when you genuinely want to make someone happy, you always find a way to show up. And the best part is that it doesn’t even have to be something huge. How could I ever forget Momo showing up at my place with surprise ingredients just to cook the quesadillas I had randomly mentioned a few days earlier? Or the girl willing to sacrifice her precious sleep just to spend a little extra time together-or the one who put together an entire *Adventskalender* for a guy she’s barely known for two months? (As my friend from Nuremberg Hbf would say: *“Das crazy, Digga.”*)\n\nFrom my point of view, life is simply too short to keep all of this locked inside my head. It’s too short to meet someone like you and hold back just because it’s only been two months, and too short not to give whatever we’re building a real chance to grow. Time flies, and human nature has a sneaky way of making us take good things for granted. Maybe one of us-or both of us-will fall into that trap every now and then, and that’s okay, as long as we always find our way back to noticing the little things.\n\nHonestly, I’m just really glad our paths crossed when they did-and I’m proud of the effort we’re both quietly putting into this, even between shift schedules, tired eyes, and upcoming plans. Whether it’s surprise quesadillas in the kitchen or little digital doors like these,I have a very good feeling about where this story is heading. Gaumarjos to the next chapter Principessa.' }
     ]
   },
-  // Add day 3 and later here. Example: copy the commented template below.
-  /*
   3: {
-    title: 'A little memory',
+    title: 'Two Tickets, One Photo Strip',
     blocks: [
-      { type: 'memory', text: 'Write something you remember from a date.' },
-      { type: 'photo', src: 'photos/our-date.jpg', alt: 'A photo from our date', caption: 'A little moment worth keeping.' },
-      { type: 'quote', text: 'Write your own quote or a short quote you like.', author: 'Optional author' },
-      { type: 'song', title: 'Song title', artist: 'Artist', url: 'https://open.spotify.com/', text: 'Why I chose it.' },
-      { type: 'fact', text: 'An interesting fact related to three.' },
-      { type: 'georgian', word: 'მადლობა', pronunciation: 'madloba', meaning: 'Thank you', text: 'Try saying it today!' },
-      { type: 'question', text: 'Where should we go on our next date?' },
-      { type: 'voucher', text: 'One homemade Georgian dinner.' },
-      { type: 'note', text: 'Anything you want to say.' },
-      { type: 'link', title: 'A little video for you', url: 'https://www.youtube.com/', text: 'Something to watch.' }
+      {
+        type: 'note',
+        text: '**Dila Mshvidobisa, Momo.** I was going to write you another essay, but the London Philharmonic has agreed to do most of the talking today. So, instead of a long note to read, there’s a little voucher for you below. ♡'
+      },
+      {
+        type: 'voucher',
+        text: 'A Christmas Market photo strip from the photo booth at Erlangen Christmas Market, on Gogl. Pick pose(s) in advance.'
+      },
+      {
+        type: 'georgian',
+        word: 'ერთად',
+        pronunciation: 'ertad',
+        meaning: 'Together · Zusammen',
+        text: 'A little Georgian word for how I’d like to spend today.'
+      },
+      {
+        type: 'song',
+        title: 'Photograph',
+        url: 'https://open.spotify.com/intl-de/track/0ch8PUB8JRTMJqmdmfY46U?si=14272248b44f403b',
+        text: 'Maybe this can be the soundtrack to our next little memory.'
+      },
+      {
+        type: 'photo',
+        src: 'photos/3.jpg',
+        alt: 'A meme about Gogl getting excited when Momo asks to take a photo together.',
+        caption: 'Based on real facts.'
+      }
     ]
-  },
-  */
+  }
 };
