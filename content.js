@@ -125,5 +125,14 @@ const DAYS = {
         text: 'She also dances pretty well ;)'
       }
     ]
+  },
+  5: {
+    title: 'An Envelope You Can Eat',
+    blocks: [
+      {
+        type: 'note',
+        text: '**Dila Mshvidobisa, Momo!** Today’s gift is surprisingly non-digital. It looks like an envelope, but has absolutely nothing to do with one. It contains neither a letter nor another essay from your overthinking Georgian guy. In fact, I would highly recommend eating it.\n\nFor once, the cheesy part of your gift won’t be my writing. ;)\n\nPrepared by Gogl, delivered in person. ♡'
+      }
+    ]
   }
 };
