@@ -22,7 +22,7 @@ const QUESTIONS = {
   2: { text: 'On which day of November Chinese baker decide to turn us into a couple?', answer: 10, hint: 'I would rate you with the same number in a scale of 10 (CHEESE).' },
   3: { text: 'Time to learn something new about Gogl, Momo. Which of these is his favorite band?\n\n1. Green Day\n2. Foo Fighters\n3. Linkin Park\n4. System of a Down\n5. Evanescence', answer: 3, hint: 'Here’s a little hint to get you One Step Closer. 😉' },
   4: { text: 'How many Momos are on your cheer-up team now?', answer: 2, hint: 'One is fluffy, and one lives in this calendar.' },
-  5: { text: 'How many fingers are on one hand, including the thumb?', answer: 5, hint: 'Give me a high five.' },
+  5: { text: 'Time for a little Georgian food exam, Momo. Which of these is Gogl’s favorite Khachapuri?\n\n1. Adjaruli\n2. Megruli\n3. Penovani\n4. Achma\n5. Imeruli', answer: 4, hint: 'Imagine a Georgian lasagna that has abandoned tomatoes in favor of an unreasonable amount of cheese. 🧀' },
   6: { text: 'How many full months passed between October 6 and December 6?', answer: 2, hint: 'October to December.' },
   7: { text: 'How many days are in a week?', answer: 7, hint: 'Monday through Sunday.' },
   8: { text: 'What number looks like infinity when turned sideways?', answer: 8, hint: 'Two loops.' },
