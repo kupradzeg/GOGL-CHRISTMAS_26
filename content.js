@@ -152,13 +152,6 @@ const DAYS = {
         text: 'Gogl Express accepts no responsibility for delays caused by excessive sleeping or Deutsche Bahn.'
       },
       {
-        type: 'link',
-        label: 'Momo’s official prediction',
-        title: 'Open our prediction board',
-        text: 'What do you think is inside today’s mysterious gift? Write your theory on our shared board so Gogl can read it too. No changing your prediction after delivery. ;)',
-        url: 'https://docs.google.com/document/d/151R2BRhZ_FHWTKVDb1jbA1HbV5fHDXd5D7ZGjJ5inak/edit?usp=drivesdk'
-      },
-      {
         type: 'georgian',
         word: 'მე მქვია მონიკა',
         pronunciation: 'Me mkvia Monika',
