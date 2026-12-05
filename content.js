@@ -131,7 +131,7 @@ const DAYS = {
     blocks: [
       {
         type: 'note',
-        text: '**Dila Mshvidobisa, Momo!** Today’s gift is surprisingly non-digital. It looks like an envelope, but has absolutely nothing to do with one. And no, it does not contain another essay from your overthinking Georgian guy.\n\nWhat exactly is it? Some things are better delivered in person than explained on GitHub. ;)'
+        text: '**Dila Mshvidobisa, Momo!** Today’s gift is surprisingly non-digital. It looks like an envelope, but has absolutely nothing to do with one. And no, it does not contain another essay from your overthinking Georgian guy.'
       },
       {
         type: 'georgian',
