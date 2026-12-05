@@ -134,6 +134,28 @@ const DAYS = {
         text: '**Dila Mshvidobisa, Momo!** Today’s gift is surprisingly non-digital. It looks like an envelope, but has absolutely nothing to do with one. And no, it does not contain another essay from your overthinking Georgian guy.'
       },
       {
+        type: 'delivery',
+        title: 'Gogl Express',
+        subtitle: 'Internationally questionable delivery service',
+        details: [
+          { label: 'Recipient', value: 'Momo' },
+          { label: 'Package contents', value: 'Classified' },
+          { label: 'Tracking number', value: 'GOGL-051226' }
+        ],
+        steps: [
+          { text: 'Order received', state: 'done' },
+          { text: 'Mystery gift selected', state: 'done' },
+          { text: 'Preparation', state: 'current' },
+          { text: 'Personal delivery to Momo', state: 'pending' }
+        ],
+        estimate: 'Estimated delivery: Today. German punctuality not guaranteed.',
+        text: 'Gogl Express accepts no responsibility for delays caused by excessive sleeping or Deutsche Bahn.'
+      },
+      {
+        type: 'prediction',
+        prompt: 'What do you think is inside today’s mysterious gift?'
+      },
+      {
         type: 'georgian',
         word: 'მე მქვია მონიკა',
         pronunciation: 'Me mkvia Monika',
