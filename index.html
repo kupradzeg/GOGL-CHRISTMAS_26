@@ -136,6 +136,29 @@ dialog h2{font-size:2.35rem}
 @keyframes cow-kiss{0%{transform:translate(0,15px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(var(--kiss-x),-65px) scale(1.3);opacity:0}}
 @media(max-width:550px){.cow-pet{padding:13px 10px 15px}.cow-stage{max-width:250px}}
 @media(prefers-reduced-motion:reduce){.cow-art,.cow-art .cow-tail,.cow-khinkali-flight,.cow-kiss,.cow-speech{animation:none!important}.cow-art.wiggling,.cow-art.dancing{transform:none}}
+
+/* Gogl Express and prediction blocks */
+.express-card,.prediction-card{border:1px solid var(--line);border-radius:12px;background:#fffaf0;padding:16px;margin-top:8px}
+.express-heading{font:1.55rem/1.2 Georgia,serif;color:var(--red)}
+.express-subtitle,.express-footnote,.prediction-status{color:var(--muted);font-size:.82rem!important;line-height:1.5!important;margin:6px 0!important}
+.express-details{margin:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0}
+.express-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:.88rem}
+.express-row dt{color:var(--muted)}.express-row dd{margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere}
+.express-steps{list-style:none;padding:0;margin:16px 0}
+.express-step{display:flex;align-items:center;gap:10px;position:relative;padding:0 0 15px;font-size:.9rem}
+.express-step:last-child{padding-bottom:0}
+.express-step:not(:last-child):before{content:'';position:absolute;left:11px;top:24px;bottom:0;border-left:1px solid var(--line)}
+.express-dot{display:grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid var(--line);border-radius:50%;background:#fffaf0;font-size:.78rem}
+.express-step.done .express-dot{background:var(--green);border-color:#aabca5}
+.express-step.current .express-dot{background:var(--gold);border-color:#c5ab6d;color:#695525}
+.express-step.current{font-weight:700}.express-step.pending{color:var(--muted)}
+.prediction-card{display:grid;gap:10px}
+.prediction-card label{font-weight:600;font-size:.95rem}
+.prediction-card textarea{font:inherit;width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);background:#fff}
+.prediction-card textarea:focus-visible,.prediction-card button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.prediction-card button{font:inherit;font-weight:650;background:var(--ink);color:#fffaf0;padding:10px 14px;border:0;border-radius:20px;cursor:pointer}
+.prediction-card button:disabled{opacity:.55;cursor:default}
+.prediction-saved{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-left:3px solid #aabca5;background:#e8eee3;border-radius:4px;margin:0!important}
 </style>
 <script src="content.js" defer></script>
 </head>
@@ -161,7 +184,7 @@ const $=id=>document.getElementById(id);
 if(typeof CALENDAR==='undefined'||typeof DAYS==='undefined'||typeof QUESTIONS==='undefined'){$('calendar').textContent='The calendar content could not be loaded. Please check content.js.';return;}
 const cfg=CALENDAR, days=DAYS, modal=$('modal');
 const key=`gogl-gifts-solved-${cfg.year}`;let opened=new Set();if(cfg.previewDay===null){try{opened=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}}
-const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend'};
+const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend',delivery:'Special delivery',prediction:'Momo’s official prediction'};
 function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
 function renderPet(parent){
  const card=el('div','cow-pet');
@@ -261,16 +284,62 @@ function datingDays(now=new Date()){const {year,month,day}=dateParts(now);const 
 function updateCounter(){$('datingDays').textContent=datingDays();}
 function addText(parent,text,cls){if(!text)return;const p=el('p',cls);const parts=text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);parts.forEach(part=>{if(part.startsWith('**')&&part.endsWith('**')){p.append(el('strong','',part.slice(2,-2)));}else if(part.startsWith('*')&&part.endsWith('*')){p.append(el('em','',part.slice(1,-1)));}else if(part){p.append(document.createTextNode(part));}});parent.append(p);}
 function addLink(parent,url,title){const safe=safeURL(url);if(!safe)return;const a=el('a','action',title);a.href=safe;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);}
-function renderBlock(b){const type=b.type||'note',s=el('section','block '+(Object.hasOwn(labels,type)?type:'note'));s.append(el('div','block-label',b.label||labels[type]||'A little something'));
+
+function renderDelivery(parent,b){
+ const card=el('div','express-card');
+ card.append(el('div','express-heading',b.title||'Gogl Express'),el('p','express-subtitle',b.subtitle));
+ const details=el('dl','express-details');
+ (b.details||[]).forEach(item=>{const row=el('div','express-row');row.append(el('dt','',item.label),el('dd','',item.value));details.append(row);});
+ card.append(details);
+ const steps=el('ol','express-steps');
+ (b.steps||[]).forEach(item=>{
+  const state=['done','current','pending'].includes(item.state)?item.state:'pending';
+  const step=el('li','express-step '+state);const dot=el('span','express-dot',state==='done'?'✓':state==='current'?'…':'○');dot.setAttribute('aria-hidden','true');
+  if(state==='current')step.setAttribute('aria-current','step');
+  step.append(dot,el('span','',item.text+' — '+({done:'Complete',current:'In progress',pending:'Pending'}[state])));steps.append(step);
+ });
+ card.append(steps);
+ if(b.estimate)card.append(el('strong','',b.estimate));
+ if(b.text)card.append(el('p','express-footnote',b.text));
+ parent.append(card);
+}
+const predictionMemory=new Map();
+function renderPrediction(parent,b,n){
+ const storageKey='gogl-prediction-'+cfg.year+'-'+n;
+ const form=el('form','prediction-card');
+ const label=el('label','',b.prompt||'What do you think is inside today’s mysterious gift?');label.htmlFor='prediction-'+n;
+ const input=el('textarea');input.id=label.htmlFor;input.placeholder='My theory is...';input.rows=3;input.maxLength=500;input.required=true;
+ const submit=el('button','','Lock in my prediction');submit.type='submit';submit.disabled=true;
+ const status=el('p','prediction-status','');status.setAttribute('aria-live','polite');
+ let saved=predictionMemory.get(storageKey)||'';
+ try{saved=localStorage.getItem(storageKey)||saved;}catch{}
+ function displayLocked(value,persisted){
+  predictionMemory.set(storageKey,value);
+  const title=el('strong','','Prediction locked!');
+  const answer=el('p','prediction-saved',value);
+  status.textContent=persisted?'No cheating after delivery. To be investigated upon Gogl’s arrival.':'Locked for this visit, but this browser could not save it for later.';
+  form.replaceChildren(title,answer,status);
+ }
+ form.append(label,input,submit,status);
+ if(saved){let persisted=false;try{persisted=localStorage.getItem(storageKey)===saved;}catch{}displayLocked(saved,persisted);}
+ else{
+  input.addEventListener('input',()=>{submit.disabled=!input.value.trim();});
+  form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;let persisted=false;try{localStorage.setItem(storageKey,value);persisted=localStorage.getItem(storageKey)===value;}catch{}displayLocked(value,persisted);});
+ }
+ parent.append(form);
+}
+function renderBlock(b,n){const type=b.type||'note',s=el('section','block '+(Object.hasOwn(labels,type)?type:'note'));s.append(el('div','block-label',b.label||labels[type]||'A little something'));
 if(type==='song'){if(b.title)s.append(el('strong','',b.title));if(b.artist)s.append(el('div','artist',b.artist));addText(s,b.text);addLink(s,b.url,'Listen ↗');}
 else if(type==='quote'){addText(s,b.text);if(b.author)s.append(el('div','artist','— '+b.author));}
 else if(type==='photo'){const url=safeURL(b.src,true);if(url){const figure=el('figure');const img=el('img');img.src=url;img.alt=b.alt||'A little memory';img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('p','placeholder','This photo could not be loaded.')));figure.append(img);if(b.caption)figure.append(el('figcaption','',b.caption));s.append(figure);}addText(s,b.text);}
 else if(type==='georgian'){const word=el('div','georgian-word',b.word||'');word.lang='ka';s.append(word);if(b.pronunciation)s.append(el('div','artist',b.pronunciation));if(b.meaning)s.append(el('strong','',b.meaning));addText(s,b.text);}
 else if(type==='link'){addText(s,b.text);addLink(s,b.url,b.title||'Open ↗');}
 else if(type==='pet'){addText(s,b.text);renderPet(s);}
+else if(type==='delivery'){renderDelivery(s,b);}
+else if(type==='prediction'){renderPrediction(s,b,n);}
 else {if(b.title)s.append(el('strong','',b.title));addText(s,b.text);}return s;}
 function celebrate(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#a64d50','#d6bd6a','#93a98c','#e7b3a7','#fffaf0'];const rect=$('modal').getBoundingClientRect();const originX=rect.left+rect.width/2;const originY=rect.top+Math.min(180,rect.height*.35);for(let i=0;i<34;i++){const piece=el('span','celebration-piece');piece.style.left=`${originX}px`;piece.style.top=`${originY}px`;piece.style.background=colors[i%colors.length];piece.style.width=i%4===0?'5px':'8px';piece.style.height=i%4===0?'9px':'12px';piece.style.setProperty('--confetti-x',`${-210+Math.random()*420}px`);piece.style.setProperty('--confetti-y',`${100+Math.random()*230}px`);piece.style.setProperty('--confetti-r',`${-720+Math.random()*1440}deg`);piece.style.animationDelay=`${.18+Math.random()*.2}s`;document.body.append(piece);piece.addEventListener('animationend',()=>piece.remove(),{once:true});}}
-function reveal(n,newlySolved=false){const body=$('dayBody');body.replaceChildren();$('dayTitle').textContent=days[n].title||'A little surprise';if(newlySolved){const reveal=el('div','gift-reveal');const envelope=el('div','envelope');envelope.append(el('div','envelope-letter'),el('div','envelope-flap'),el('div','envelope-heart','♡'));reveal.append(envelope);body.append(reveal);body.append(el('p','gift-unlocked','Unlocked—just for you. ✧'));celebrate();}days[n].blocks.forEach(b=>body.append(renderBlock(b)));opened.add(n);if(cfg.previewDay===null){try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}}refresh(true);}
+function reveal(n,newlySolved=false){const body=$('dayBody');body.replaceChildren();$('dayTitle').textContent=days[n].title||'A little surprise';if(newlySolved){const reveal=el('div','gift-reveal');const envelope=el('div','envelope');envelope.append(el('div','envelope-letter'),el('div','envelope-flap'),el('div','envelope-heart','♡'));reveal.append(envelope);body.append(reveal);body.append(el('p','gift-unlocked','Unlocked—just for you. ✧'));celebrate();}days[n].blocks.forEach(b=>body.append(renderBlock(b,n)));opened.add(n);if(cfg.previewDay===null){try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}}refresh(true);}
 function showQuiz(n){const q=QUESTIONS[n],body=$('dayBody');$('dayTitle').textContent='A tiny question first…';const form=el('form','quiz');const label=el('label','',q.text);label.htmlFor='numericAnswer';const input=el('input');input.id='numericAnswer';input.type='text';input.inputMode='numeric';input.autocomplete='off';input.placeholder='Your answer';input.required=true;const submit=el('button','','Open my gift ✧');submit.type='submit';const feedback=el('p','feedback');feedback.setAttribute('aria-live','polite');form.append(label,input,submit,feedback);if(q.hint){const hint=el('button','hint-button','Need a little hint?');hint.type='button';const text=el('p','hint-text',q.hint);text.hidden=true;hint.addEventListener('click',()=>{text.hidden=!text.hidden;hint.textContent=text.hidden?'Need a little hint?':'Hide hint';});form.append(hint,text);}form.addEventListener('submit',e=>{e.preventDefault();const raw=input.value.trim();if(!/^-?\d+$/.test(raw)){feedback.textContent='Try a whole number.';return;}if(Number(raw)!==q.answer){feedback.textContent='Not quite! Try again, you’ve got this. ♡';input.select();return;}reveal(n,true);});body.append(form);}
 function show(n){$('dayDate').textContent=`December ${n} · ${cfg.year}`;const body=$('dayBody');body.replaceChildren();if(n>available()){$('dayTitle').textContent='A little patience…';body.append(el('p','placeholder',`This gift opens on December ${n}. Something little is waiting for you.`));}else if(!ready(n)){$('dayTitle').textContent='Still being prepared';body.append(el('p','placeholder','Gogl is preparing a little surprise. Come back soon!'));}else if(opened.has(n)){reveal(n);}else{showQuiz(n);}modal.showModal();}
 let lastDate='';function refresh(force=false){updateCounter();const count=available(),stamp=JSON.stringify(dateParts())+':'+count;if(!force&&stamp===lastDate)return;lastDate=stamp;const current=dateParts(),today=Number.isInteger(cfg.previewDay)?count:(current.year===cfg.year&&current.month===12?current.day:0);$('progressText').textContent=`${[...opened].filter(n=>n<=count&&ready(n)).length} of 24 gifts opened`;$('bar').style.width=`${[...opened].filter(n=>n<=count&&ready(n)).length/24*100}%`;$('calendar').replaceChildren();for(let n=1;n<=24;n++){let isReady=n<=count&&ready(n);let seen=isReady&&opened.has(n);let b=el('button',`door ${n>count?'locked':isReady?'available':'pending'} ${seen?'opened':''} ${cfg.specialDays.includes(n)?'special':''} ${n===today?'today':''}`);b.type='button';b.dataset.day=n;b.setAttribute('aria-label',`December ${n}, ${n>count?'locked':seen?'opened':isReady?'available':'being prepared'}`);b.append(el('span','number',n),el('span','symbol',seen?'✓':n>count?'·':symbols[(n-1)%symbols.length]),el('span','tiny',seen?'Opened':n>count?'Soon':isReady?'Solve me':'Coming'));b.addEventListener('click',()=>show(n));$('calendar').append(b);}}
