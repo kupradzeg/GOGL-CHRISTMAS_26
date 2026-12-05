@@ -11,7 +11,7 @@ const CALENDAR = {
   greeting: 'A little Digital Adventskalender for Technically German Gogo, who has become very special to one Georgian Guy, well-known for promising Khinkalis.',
   signature: 'Because it is better late than never Momo ♡',
   // Set to a number 0–24 to test locally. Set back to null before publishing.
-  previewDay: 4,
+  previewDay: null,
   specialDays: [6, 10, 16, 24]
 };
 
@@ -132,6 +132,20 @@ const DAYS = {
       {
         type: 'note',
         text: '**Dila Mshvidobisa, Momo!** Today’s gift is surprisingly non-digital. It looks like an envelope, but has absolutely nothing to do with one. It contains neither a letter nor another essay from your overthinking Georgian guy. In fact, I would highly recommend eating it.\n\nFor once, the cheesy part of your gift won’t be my writing. ;)\n\nPrepared by Gogl, delivered in person. ♡'
+      },
+      {
+        type: 'georgian',
+        word: 'მე მქვია მონიკა',
+        pronunciation: 'Me mkvia Monika',
+        meaning: 'My name is Monika · Ich heiße Monika',
+        text: 'Everyone should at least know how to introduce themselves in Georgian, right? Now you can, Momo. ;)'
+      },
+      {
+        type: 'song',
+        title: 'Los Angeles',
+        artist: 'The Midnight',
+        url: 'https://open.spotify.com/track/5MPLeS9KdZlA04OOCUb5Bt',
+        text: 'One of the most underrated bands out there, if you ask Gogl. Hope U like it. ♡'
       }
     ]
   }
