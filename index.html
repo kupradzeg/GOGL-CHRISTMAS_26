@@ -182,6 +182,25 @@ dialog h2{font-size:2.35rem}
 .crossword-actions button:first-child{background:var(--ink);color:#fffaf0;border-color:var(--ink)}
 .crossword-actions button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .crossword-actions button:disabled{opacity:.55;cursor:default}
+
+/* Interactive fortune cookie */
+.fortune-card{display:grid;justify-items:center;gap:12px;padding:18px 12px 14px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 25%,#f6e5c4 0%,#fffaf0 70%);text-align:center}
+.fortune-title{font:1.55rem/1.2 Georgia,serif;color:var(--red)}
+.fortune-intro,.fortune-caption{font-size:.84rem!important;color:var(--muted);margin:0!important;line-height:1.5!important}
+.fortune-cookie{width:min(190px,75%);display:block;cursor:pointer;border:0;background:transparent;padding:0;touch-action:manipulation;transition:transform .2s}
+.fortune-cookie:hover:not(:disabled){transform:translateY(-3px) rotate(-3deg)}
+.fortune-cookie:disabled{cursor:default}
+.fortune-cookie:focus-visible,.fortune-next:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.fortune-cookie svg{display:block;width:100%;height:auto;overflow:visible}
+.fortune-cookie .cookie-left,.fortune-cookie .cookie-right{transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.fortune-cookie.cracked .cookie-left{transform:translate(-12px,4px) rotate(-12deg)}
+.fortune-cookie.cracked .cookie-right{transform:translate(12px,-3px) rotate(12deg)}
+.fortune-slip{width:100%;max-width:330px;background:#fffdf6;border:1px solid #d6c6a9;padding:14px 12px;box-shadow:0 3px 7px #77634514;border-radius:3px;white-space:normal;overflow-wrap:anywhere;font:1.04rem/1.55 Georgia,serif}
+.fortune-slip:not([hidden]){animation:fortune-unfold .3s ease-out both}
+.fortune-next{font:650 .9rem system-ui,sans-serif;color:#fffaf0;background:var(--ink);border:0;border-radius:20px;padding:10px 20px;cursor:pointer;min-height:42px}
+.fortune-next:disabled{opacity:.55;cursor:default}
+@keyframes fortune-unfold{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.fortune-cookie,.fortune-cookie .cookie-left,.fortune-cookie .cookie-right{transition:none}.fortune-slip:not([hidden]){animation:none}}
 </style>
 <script src="content.js" defer></script>
 </head>
@@ -207,7 +226,7 @@ const $=id=>document.getElementById(id);
 if(typeof CALENDAR==='undefined'||typeof DAYS==='undefined'||typeof QUESTIONS==='undefined'){$('calendar').textContent='The calendar content could not be loaded. Please check content.js.';return;}
 const cfg=CALENDAR, days=DAYS, modal=$('modal');
 const key=`gogl-gifts-solved-${cfg.year}`;let opened=new Set();if(cfg.previewDay===null){try{opened=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}}
-const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend',delivery:'Special delivery',prediction:'Momo’s official prediction',crossword:'A little puzzle'};
+const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend',delivery:'Special delivery',prediction:'Momo’s official prediction',crossword:'A little puzzle',fortune:'A little prediction'};
 function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
 function renderPet(parent){
  const card=el('div','cow-pet');
@@ -448,6 +467,34 @@ function renderCrossword(parent,b,n){
  wrap.append(current,board,el('p','crossword-help','Tap a clue to choose a word. Type one letter per square. At a crossing, use the other clue to change direction. Progress is saved on this browser.'),actions,status,clues);
  parent.append(wrap);if(active)activeKey=active.keys[0];paint();progress('');
 }
+
+function renderFortune(parent,b){
+ const messages=Array.isArray(b.fortunes)?b.fortunes.filter(x=>typeof x==='string'&&x.trim()):[];
+ const card=el('div','fortune-card');card.append(el('div','fortune-title',b.title||'Momo’s Fortune Cookie'),el('p','fortune-intro',b.text||'A small glimpse into a completely unverified future.'));
+ const cookie=el('button','fortune-cookie');cookie.type='button';cookie.setAttribute('aria-label','Crack the fortune cookie');
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 140');svg.setAttribute('aria-hidden','true');
+ const draw=(tag,attrs,into=svg)=>{const node=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));into.append(node);return node;};
+ draw('ellipse',{cx:110,cy:124,rx:75,ry:8,fill:'#85633c',opacity:'.13'});
+ const left=draw('g',{class:'cookie-left'}),right=draw('g',{class:'cookie-right'});
+ draw('path',{d:'M110 38 C82 12 35 25 24 56 C8 92 44 117 79 116 L110 84 L100 66 Z',fill:'#e5b46d',stroke:'#9c6a36','stroke-width':2,'stroke-linejoin':'round'},left);
+ draw('path',{d:'M110 38 C137 16 185 26 197 56 C212 92 177 117 141 116 L110 84 L100 66 Z',fill:'#edc17d',stroke:'#9c6a36','stroke-width':2,'stroke-linejoin':'round'},right);
+ draw('path',{d:'M32 59 Q53 33 91 47 M40 94 Q63 107 83 98',fill:'none',stroke:'#f7d99f','stroke-width':4,'stroke-linecap':'round'},left);
+ draw('path',{d:'M129 47 Q169 33 188 59 M138 98 Q160 109 184 92',fill:'none',stroke:'#fae0ac','stroke-width':4,'stroke-linecap':'round'},right);
+ draw('path',{d:'M78 116 Q92 94 109 85 L100 66 Q88 83 78 116',fill:'#bb854c'},left);
+ draw('path',{d:'M141 116 Q125 94 110 84 L100 66 Q125 81 141 116',fill:'#ca9455'},right);
+ cookie.append(svg);
+ const slip=el('div','fortune-slip');slip.hidden=true;slip.setAttribute('aria-live','polite');slip.setAttribute('aria-atomic','true');
+ const next=el('button','fortune-next','Crack the cookie');next.type='button';
+ const caption=el('p','fortune-caption','Predictions are approximately as reliable as a cookie can be.');
+ let deck=[],previous=-1;
+ function refill(){deck=messages.map((_,j)=>j);for(let j=deck.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]];}if(deck.length>1&&deck[deck.length-1]===previous){[deck[0],deck[deck.length-1]]=[deck[deck.length-1],deck[0]];}}
+ function open(){if(!messages.length)return;if(!deck.length)refill();previous=deck.pop();cookie.classList.add('cracked');cookie.disabled=true;slip.hidden=false;slip.textContent=messages[previous];next.textContent='Another cookie';}
+ function reset(){cookie.classList.remove('cracked');cookie.disabled=false;slip.hidden=true;slip.textContent='';next.textContent='Crack the cookie';}
+ cookie.addEventListener('click',open);
+ next.addEventListener('click',()=>{if(slip.hidden)open();else reset();});
+ if(!messages.length){cookie.disabled=true;next.disabled=true;caption.textContent='No fortunes available yet.';}
+ card.append(cookie,slip,next,caption);parent.append(card);
+}
 function renderBlock(b,n){const type=b.type||'note',s=el('section','block '+(Object.hasOwn(labels,type)?type:'note'));s.append(el('div','block-label',b.label||labels[type]||'A little something'));
 if(type==='song'){if(b.title)s.append(el('strong','',b.title));if(b.artist)s.append(el('div','artist',b.artist));addText(s,b.text);addLink(s,b.url,'Listen ↗');}
 else if(type==='quote'){addText(s,b.text);if(b.author)s.append(el('div','artist','— '+b.author));}
@@ -458,6 +505,7 @@ else if(type==='pet'){addText(s,b.text);renderPet(s);}
 else if(type==='delivery'){renderDelivery(s,b);}
 else if(type==='prediction'){renderPrediction(s,b,n);}
 else if(type==='crossword'){renderCrossword(s,b,n);}
+else if(type==='fortune'){renderFortune(s,b);}
 else {if(b.title)s.append(el('strong','',b.title));addText(s,b.text);}return s;}
 function celebrate(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#a64d50','#d6bd6a','#93a98c','#e7b3a7','#fffaf0'];const rect=$('modal').getBoundingClientRect();const originX=rect.left+rect.width/2;const originY=rect.top+Math.min(180,rect.height*.35);for(let i=0;i<34;i++){const piece=el('span','celebration-piece');piece.style.left=`${originX}px`;piece.style.top=`${originY}px`;piece.style.background=colors[i%colors.length];piece.style.width=i%4===0?'5px':'8px';piece.style.height=i%4===0?'9px':'12px';piece.style.setProperty('--confetti-x',`${-210+Math.random()*420}px`);piece.style.setProperty('--confetti-y',`${100+Math.random()*230}px`);piece.style.setProperty('--confetti-r',`${-720+Math.random()*1440}deg`);piece.style.animationDelay=`${.18+Math.random()*.2}s`;document.body.append(piece);piece.addEventListener('animationend',()=>piece.remove(),{once:true});}}
 function reveal(n,newlySolved=false){const body=$('dayBody');body.replaceChildren();$('dayTitle').textContent=days[n].title||'A little surprise';if(newlySolved){const reveal=el('div','gift-reveal');const envelope=el('div','envelope');envelope.append(el('div','envelope-letter'),el('div','envelope-flap'),el('div','envelope-heart','♡'));reveal.append(envelope);body.append(reveal);body.append(el('p','gift-unlocked','Unlocked—just for you. ✧'));celebrate();}days[n].blocks.forEach(b=>body.append(renderBlock(b,n)));opened.add(n);if(cfg.previewDay===null){try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}}refresh(true);}
