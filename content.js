@@ -194,20 +194,8 @@ const DAYS = {
         "title": "Momo’s Fortune Cookie",
         "text": "A little peek into the future. Crack a cookie to discover your fortune.",
         "fortunes": [
-          "An unexpected invitation will be worth saying yes to.",
-          "Your next adventure will begin with a very ordinary decision.",
-          "A small act of courage will take you further than a perfect plan.",
-          "A lucky coincidence is preparing to make your day.",
-          "You will soon discover a place you will want to return to.",
-          "Something you almost walk past will turn out to be worth stopping for.",
-          "A story will find you at exactly the right time.",
-          "The best thing about an upcoming day will not be on your calendar.",
-          "Someone will make you laugh at a moment when you least expect it.",
-          "A change of scenery will bring a fresh perspective.",
           "Your curiosity will lead to a rather good discovery.",
-          "The answer will be simpler than the question.",
-          "Your next brilliant idea will arrive without an appointment.",
-          "Your future holds an exceptionally good dessert. The details remain classified."
+          "The best thing about an upcoming day will not be on your calendar."
         ]
       }
     ]
