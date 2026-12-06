@@ -194,8 +194,7 @@ const DAYS = {
         "title": "Momo’s Fortune Cookie",
         "text": "A little peek into the future. Crack a cookie to discover your fortune.",
         "fortunes": [
-          "Your curiosity will lead to a rather good discovery.",
-          "The best thing about an upcoming day will not be on your calendar."
+          "Your curiosity will lead to a rather good discovery."
         ]
       }
     ]
