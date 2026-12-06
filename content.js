@@ -190,87 +190,27 @@ const DAYS = {
         url: 'https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q'
       },
       {
-        "type": "crossword",
-        "title": "How well do you know our little universe?",
-        "text": "A tiny crossword made up of things, words and moments from the past two months. No time limit, no grades, and absolutely no obligation to finish it today. ;)",
-        "entries": [
-          {
-            "answer": "QUESADILLAS",
-            "row": 0,
-            "col": 0,
-            "direction": "across",
-            "clue": "The surprise ingredients Momo once brought to Gogl’s place were for making these."
-          },
-          {
-            "answer": "ACHMA",
-            "row": 0,
-            "col": 9,
-            "direction": "down",
-            "clue": "Gogl’s favorite kind of khachapuri, as revealed on Day 5."
-          },
-          {
-            "answer": "PHOTOGRAPH",
-            "row": 2,
-            "col": 0,
-            "direction": "down",
-            "clue": "The title of the song from Day 3, when there was a voucher for a Christmas market photo strip."
-          },
-          {
-            "answer": "LINKINPARK",
-            "row": 3,
-            "col": 2,
-            "direction": "down",
-            "clue": "Gogl’s favorite band. One Step Closer to the answer… (no space)"
-          },
-          {
-            "answer": "MATCHA",
-            "row": 4,
-            "col": 4,
-            "direction": "across",
-            "clue": "The green drink from our very first date."
-          },
-          {
-            "answer": "MENATREBI",
-            "row": 4,
-            "col": 4,
-            "direction": "down",
-            "clue": "The Georgian way to say ‘I miss you’."
-          },
-          {
-            "answer": "CARBONARA",
-            "row": 4,
-            "col": 7,
-            "direction": "down",
-            "clue": "The first dish Gogl cooked for Momo."
-          },
-          {
-            "answer": "GUITAR",
-            "row": 7,
-            "col": 0,
-            "direction": "across",
-            "clue": "The instrument Gogl plays when he sings for Momo. Audience satisfaction subject to verification."
-          },
-          {
-            "answer": "GOGL",
-            "row": 7,
-            "col": 9,
-            "direction": "down",
-            "clue": "The nickname Momo gave to a certain Georgian guy."
-          },
-          {
-            "answer": "MOMO",
-            "row": 8,
-            "col": 6,
-            "direction": "across",
-            "clue": "The name of both a very special girl and a certain fluffy companion."
-          },
-          {
-            "answer": "KHINKALI",
-            "row": 12,
-            "col": 2,
-            "direction": "across",
-            "clue": "The Georgian dumplings Gogl is internationally renowned for promising."
-          }
+        "type": "fortune",
+        "title": "Momo’s Fortune Cookie",
+        "text": "A small glimpse into a completely unverified future. Crack a cookie and see what it has to say.",
+        "fortunes": [
+          "Somewhere in your near future is a book you will stay up far too late to finish.",
+          "A good cup of matcha will make an unexpectedly convincing argument for a second one.",
+          "An ordinary day will eventually become one of your favorite stories to tell.",
+          "Your next great idea may arrive precisely when you are trying to fall asleep.",
+          "A song you have heard a hundred times will suddenly sound different.",
+          "An excellent snack is closer than you think. The cookie refuses to disclose its sources.",
+          "One of your next plans will turn out better than the plan itself.",
+          "The next time you need a pen, you will find one that actually works. A rare luxury.",
+          "Someone will recommend a book that you initially doubt and then cannot put down.",
+          "A future version of you will be very pleased that you took a little time for yourself.",
+          "An unexpectedly good conversation will start with a completely ridiculous topic.",
+          "A small detour will lead you somewhere worth remembering.",
+          "Your next favorite photo probably has not been taken yet.",
+          "At some point this winter, you will be very glad you brought an extra layer.",
+          "The cookie predicts that at least one of your next decisions will be based entirely on what sounds delicious.",
+          "A very good playlist and a surprisingly uneventful train journey may yet coexist.",
+          "An unfinished to-do list will survive the night. So will the universe."
         ]
       }
     ]
