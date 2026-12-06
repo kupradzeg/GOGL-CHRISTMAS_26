@@ -192,25 +192,22 @@ const DAYS = {
       {
         "type": "fortune",
         "title": "Momo’s Fortune Cookie",
-        "text": "A small glimpse into a completely unverified future. Crack a cookie and see what it has to say.",
+        "text": "A little peek into the future. Crack a cookie to discover your fortune.",
         "fortunes": [
-          "Somewhere in your near future is a book you will stay up far too late to finish.",
-          "A good cup of matcha will make an unexpectedly convincing argument for a second one.",
-          "An ordinary day will eventually become one of your favorite stories to tell.",
-          "Your next great idea may arrive precisely when you are trying to fall asleep.",
-          "A song you have heard a hundred times will suddenly sound different.",
-          "An excellent snack is closer than you think. The cookie refuses to disclose its sources.",
-          "One of your next plans will turn out better than the plan itself.",
-          "The next time you need a pen, you will find one that actually works. A rare luxury.",
-          "Someone will recommend a book that you initially doubt and then cannot put down.",
-          "A future version of you will be very pleased that you took a little time for yourself.",
-          "An unexpectedly good conversation will start with a completely ridiculous topic.",
-          "A small detour will lead you somewhere worth remembering.",
-          "Your next favorite photo probably has not been taken yet.",
-          "At some point this winter, you will be very glad you brought an extra layer.",
-          "The cookie predicts that at least one of your next decisions will be based entirely on what sounds delicious.",
-          "A very good playlist and a surprisingly uneventful train journey may yet coexist.",
-          "An unfinished to-do list will survive the night. So will the universe."
+          "An unexpected invitation will be worth saying yes to.",
+          "Your next adventure will begin with a very ordinary decision.",
+          "A small act of courage will take you further than a perfect plan.",
+          "A lucky coincidence is preparing to make your day.",
+          "You will soon discover a place you will want to return to.",
+          "Something you almost walk past will turn out to be worth stopping for.",
+          "A story will find you at exactly the right time.",
+          "The best thing about an upcoming day will not be on your calendar.",
+          "Someone will make you laugh at a moment when you least expect it.",
+          "A change of scenery will bring a fresh perspective.",
+          "Your curiosity will lead to a rather good discovery.",
+          "The answer will be simpler than the question.",
+          "Your next brilliant idea will arrive without an appointment.",
+          "Your future holds an exceptionally good dessert. The details remain classified."
         ]
       }
     ]
