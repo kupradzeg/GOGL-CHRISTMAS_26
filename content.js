@@ -187,7 +187,8 @@ const DAYS = {
         type: 'song',
         title: 'Fix You',
         artist: 'Coldplay',
-        url: 'https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q'
+        url: 'https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q',
+        text: 'A song about the very human experience of getting things wrong and still wanting to do better.'
       },
       {
         "type": "fortune",
