@@ -474,14 +474,26 @@ function renderFortune(parent,b){
  const cookie=el('button','fortune-cookie');cookie.type='button';cookie.setAttribute('aria-label','Crack the fortune cookie');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 140');svg.setAttribute('aria-hidden','true');
  const draw=(tag,attrs,into=svg)=>{const node=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));into.append(node);return node;};
- draw('ellipse',{cx:110,cy:124,rx:75,ry:8,fill:'#85633c',opacity:'.13'});
+ const defs=draw('defs',{});
+ const gradient=(id,stops,x1,y1,x2,y2)=>{const g=draw('linearGradient',{id,x1,y1,x2,y2},defs);stops.forEach(([offset,color])=>draw('stop',{offset,'stop-color':color},g));};
+ gradient('fortune-shell',[['0%','#fff0bc'],['27%','#efc17a'],['65%','#d99a4e'],['100%','#a85f27']],'22%','4%','77%','100%');
+ gradient('fortune-fold',[['0%','#8f4c20'],['40%','#c08038'],['75%','#efb96b'],['100%','#f7d99a']],'50%','0%','50%','100%');
+ gradient('fortune-edge',[['0%','#fbe4ae'],['60%','#edb66c'],['100%','#b97635']],'0%','0%','100%','100%');
+ draw('ellipse',{cx:111,cy:126,rx:88,ry:7,fill:'#85633c',opacity:'.13'});
  const left=draw('g',{class:'cookie-left'}),right=draw('g',{class:'cookie-right'});
- draw('path',{d:'M110 38 C82 12 35 25 24 56 C8 92 44 117 79 116 L110 84 L100 66 Z',fill:'#e5b46d',stroke:'#9c6a36','stroke-width':2,'stroke-linejoin':'round'},left);
- draw('path',{d:'M110 38 C137 16 185 26 197 56 C212 92 177 117 141 116 L110 84 L100 66 Z',fill:'#edc17d',stroke:'#9c6a36','stroke-width':2,'stroke-linejoin':'round'},right);
- draw('path',{d:'M32 59 Q53 33 91 47 M40 94 Q63 107 83 98',fill:'none',stroke:'#f7d99f','stroke-width':4,'stroke-linecap':'round'},left);
- draw('path',{d:'M129 47 Q169 33 188 59 M138 98 Q160 109 184 92',fill:'none',stroke:'#fae0ac','stroke-width':4,'stroke-linecap':'round'},right);
- draw('path',{d:'M78 116 Q92 94 109 85 L100 66 Q88 83 78 116',fill:'#bb854c'},left);
- draw('path',{d:'M141 116 Q125 94 110 84 L100 66 Q125 81 141 116',fill:'#ca9455'},right);
+ // Rounded shell, concave inside bend and inward curling tips.
+ draw('path',{d:'M111 23 C83 14 49 22 29 43 C8 65 15 91 38 107 C54 118 78 122 95 114 C103 110 101 100 94 93 C86 86 85 77 94 70 Q102 64 111 66 L117 55 L108 46 L115 36 Z',fill:'url(#fortune-shell)',stroke:'#ae7034','stroke-width':'.9','stroke-linejoin':'round'},left);
+ draw('path',{d:'M111 23 C141 16 177 26 195 51 C209 72 201 95 180 109 C164 120 144 121 128 115 C119 111 120 101 128 93 C136 85 137 77 128 70 Q120 64 111 66 L117 55 L108 46 L115 36 Z',fill:'url(#fortune-shell)',stroke:'#ae7034','stroke-width':'.9','stroke-linejoin':'round'},right);
+ // Dark folded inner surfaces, with a bright baked rim.
+ draw('path',{d:'M20 73 C31 96 53 110 79 113 Q91 113 95 108 C87 101 75 96 70 86 C64 73 79 62 99 59 Q106 58 111 60 L111 66 Q102 64 94 70 C85 77 86 86 94 93 C101 100 103 110 95 114 C72 126 36 113 21 91 Z',fill:'url(#fortune-fold)'},left);
+ draw('path',{d:'M201 76 C190 98 166 112 143 114 Q132 114 128 108 C137 101 149 96 153 85 C158 73 144 62 124 59 Q116 58 111 60 L111 66 Q120 64 128 70 C137 77 136 85 128 93 C120 101 119 111 128 115 C151 125 183 113 197 92 Z',fill:'url(#fortune-fold)'},right);
+ draw('path',{d:'M27 89 Q44 109 76 115 Q86 116 96 111 M70 85 Q65 74 77 66 Q90 58 107 60',fill:'none',stroke:'#f9d79b','stroke-width':'2.4','stroke-linecap':'round'},left);
+ draw('path',{d:'M193 91 Q175 110 145 116 Q135 117 126 111 M153 85 Q158 74 145 66 Q132 58 115 60',fill:'none',stroke:'#f9d79b','stroke-width':'2.4','stroke-linecap':'round'},right);
+ draw('path',{d:'M30 50 Q61 22 96 31',fill:'none',stroke:'#fff0c1','stroke-width':'3','stroke-linecap':'round',opacity:'.7'},left);
+ draw('path',{d:'M127 31 Q165 25 190 55',fill:'none',stroke:'#fff0c1','stroke-width':'3','stroke-linecap':'round',opacity:'.7'},right);
+ // Toasted speckles follow each half when the shell cracks.
+ [[38,59],[51,42],[68,50],[47,73],[83,35],[96,53],[60,64],[32,78],[76,77],[86,47]].forEach(([cx,cy],j)=>draw('circle',{cx,cy,r:j%3===0?1.15:.65,fill:'#a96732',opacity:'.38'},left));
+ [[140,42],[160,37],[182,58],[175,74],[149,53],[132,50],[163,68],[188,80],[144,76],[170,48]].forEach(([cx,cy],j)=>draw('circle',{cx,cy,r:j%3===0?1.1:.7,fill:'#a96732',opacity:'.36'},right));
  cookie.append(svg);
  const slip=el('div','fortune-slip');slip.hidden=true;slip.setAttribute('aria-live','polite');slip.setAttribute('aria-atomic','true');
  const next=el('button','fortune-next','Crack the cookie');next.type='button';
