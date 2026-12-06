@@ -24,7 +24,7 @@ const QUESTIONS = {
   4: { text: 'How many Momos are on your cheer-up team now?', answer: 2, hint: 'One is fluffy, and one lives in this calendar.' },
   5: { text: 'Time for a little Georgian food exam, Momo. Which of these is Gogl’s favorite Khachapuri?\n\n1. Adjaruli\n2. Megruli\n3. Penovani\n4. Achma\n5. Imeruli', answer: 4, hint: 'Imagine a Georgian lasagna that has abandoned tomatoes in favor of an unreasonable amount of cheese. 🧀' },
   6: { text: 'How many full months passed between October 6 and December 6?', answer: 2, hint: 'October to December.' },
-  7: { text: 'How many days are in a week?', answer: 7, hint: 'Monday through Sunday.' },
+  7: { text: 'Which of these instruments would Gogl most like to learn besides the guitar?\n\n1. Piano\n2. Violin\n3. Saxophone\n4. Drums\n5. Panduri (a traditional Georgian instrument)', answer: 1, hint: '88 is a rather useful number here.' },
   8: { text: 'What number looks like infinity when turned sideways?', answer: 8, hint: 'Two loops.' },
   9: { text: 'How many lives is a cat said to have?', answer: 9, hint: 'A very lucky cat.' },
   10: { text: 'How many full months passed between November 10 and December 10?', answer: 1, hint: 'November 10 to December 10.' },
