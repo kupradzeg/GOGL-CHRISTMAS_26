@@ -166,5 +166,14 @@ const DAYS = {
         text: 'One of the most underrated bands out there, if you ask Gogl. Hope U like it.'
       }
     ]
+  },
+  6: {
+    title: 'To Be Continued…',
+    blocks: [
+      {
+        type: 'note',
+        text: 'Today’s gift has one very specific job: making sure you always know where to continue your story. Hopefully, it will accompany you through some pretty good ones.'
+      }
+    ]
   }
 };
