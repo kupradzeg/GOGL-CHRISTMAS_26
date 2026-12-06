@@ -175,5 +175,20 @@ const DAYS = {
         text: 'Today’s gift has one very specific job: making sure you always know where to continue your story. Hopefully, it will accompany you through some pretty good ones.'
       }
     ]
+  },
+  7: {
+    title: 'Good Things Take Time',
+    blocks: [
+      {
+        type: 'note',
+        text: 'One thing Gogl is slowly learning is that having good intentions and doing things right are not necessarily the same thing.\n\nToday’s little gift is somewhat related to that thought. Further information is classified until evening.'
+      },
+      {
+        type: 'song',
+        title: 'Fix You',
+        artist: 'Coldplay',
+        url: 'https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q'
+      }
+    ]
   }
 };
