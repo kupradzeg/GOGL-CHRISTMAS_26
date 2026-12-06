@@ -188,6 +188,90 @@ const DAYS = {
         title: 'Fix You',
         artist: 'Coldplay',
         url: 'https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q'
+      },
+      {
+        "type": "crossword",
+        "title": "How well do you know our little universe?",
+        "text": "A tiny crossword made up of things, words and moments from the past two months. No time limit, no grades, and absolutely no obligation to finish it today. ;)",
+        "entries": [
+          {
+            "answer": "QUESADILLAS",
+            "row": 0,
+            "col": 0,
+            "direction": "across",
+            "clue": "The surprise ingredients Momo once brought to Gogl’s place were for making these."
+          },
+          {
+            "answer": "ACHMA",
+            "row": 0,
+            "col": 9,
+            "direction": "down",
+            "clue": "Gogl’s favorite kind of khachapuri, as revealed on Day 5."
+          },
+          {
+            "answer": "PHOTOGRAPH",
+            "row": 2,
+            "col": 0,
+            "direction": "down",
+            "clue": "The title of the song from Day 3, when there was a voucher for a Christmas market photo strip."
+          },
+          {
+            "answer": "LINKINPARK",
+            "row": 3,
+            "col": 2,
+            "direction": "down",
+            "clue": "Gogl’s favorite band. One Step Closer to the answer… (no space)"
+          },
+          {
+            "answer": "MATCHA",
+            "row": 4,
+            "col": 4,
+            "direction": "across",
+            "clue": "The green drink from our very first date."
+          },
+          {
+            "answer": "MENATREBI",
+            "row": 4,
+            "col": 4,
+            "direction": "down",
+            "clue": "The Georgian way to say ‘I miss you’."
+          },
+          {
+            "answer": "CARBONARA",
+            "row": 4,
+            "col": 7,
+            "direction": "down",
+            "clue": "The first dish Gogl cooked for Momo."
+          },
+          {
+            "answer": "GUITAR",
+            "row": 7,
+            "col": 0,
+            "direction": "across",
+            "clue": "The instrument Gogl plays when he sings for Momo. Audience satisfaction subject to verification."
+          },
+          {
+            "answer": "GOGL",
+            "row": 7,
+            "col": 9,
+            "direction": "down",
+            "clue": "The nickname Momo gave to a certain Georgian guy."
+          },
+          {
+            "answer": "MOMO",
+            "row": 8,
+            "col": 6,
+            "direction": "across",
+            "clue": "The name of both a very special girl and a certain fluffy companion."
+          },
+          {
+            "answer": "KHINKALI",
+            "row": 12,
+            "col": 2,
+            "direction": "across",
+            "clue": "The Georgian dumplings Gogl is internationally renowned for promising."
+          }
+        ]
       }
     ]
   }
