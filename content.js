@@ -25,7 +25,26 @@ const QUESTIONS = {
   5: { text: 'Time for a little Georgian food exam, Momo. Which of these is Gogl’s favorite Khachapuri?\n\n1. Adjaruli\n2. Megruli\n3. Penovani\n4. Achma\n5. Imeruli', answer: 4, hint: 'Imagine a Georgian lasagna that has abandoned tomatoes in favor of an unreasonable amount of cheese. 🧀' },
   6: { text: 'How many full months passed between October 6 and December 6?', answer: 2, hint: 'October to December.' },
   7: { text: 'Which of these instruments would Gogl most like to learn besides the guitar?\n\n1. Piano\n2. Violin\n3. Saxophone\n4. Drums\n5. Panduri (a traditional Georgian instrument)', answer: 1, hint: '88 is a rather useful number here.' },
-  8: { text: 'What number looks like infinity when turned sideways?', answer: 8, hint: 'Two loops.' },
+  8: {
+    title: 'Which Gogl story is fake?',
+    text: 'Two of these happened. One didn’t. Pick the story I made up.',
+    choices: [
+      {
+        title: 'An eighteenth birthday in the air',
+        text: 'I turned 18 during my flight home from my US exchange. Our Munich layover fell on the day visa-free travel began for Georgians, so my friends and I went into the city—my first time setting foot in an EU country.'
+      },
+      {
+        title: 'A local newspaper appearance',
+        text: 'During my exchange year in the US, I appeared in a local newspaper after giving a presentation about Georgia at school.'
+      },
+      {
+        title: 'A September birthday',
+        text: 'On September 4, I got people at Eleon in Erlangen to sing “Happy Birthday” to me. It wasn’t my birthday. My friends had given me a challenge, and I committed to the role.'
+      }
+    ],
+    answer: 2,
+    wrongAnswerText: 'That one really happened. Try another story.'
+  },
   9: { text: 'How many lives is a cat said to have?', answer: 9, hint: 'A very lucky cat.' },
   10: { text: 'How many full months passed between November 10 and December 10?', answer: 1, hint: 'November 10 to December 10.' },
   11: { text: 'What is 5 + 6?', answer: 11, hint: 'Add them together.' },
@@ -199,5 +218,33 @@ const DAYS = {
         ]
       }
     ]
+  },
+  8: {
+    title: 'A Very Specific Holiday',
+    blocks: [
+      {
+        type: 'note',
+        text: 'Today is National Wish Your Girlfriend Good Luck With Her Experiments Day. Founded this morning. By me.\n\nGood luck with the experiments, Momo. ♡'
+      },
+      {
+        type: 'georgian',
+        word: 'წარმატებები',
+        pronunciation: 'tsarmatebebi',
+        meaning: 'Good luck · Viel Erfolg',
+        text: 'Today’s wish, in Georgian.'
+      },
+      {
+        type: 'song',
+        title: 'Actions of Directions',
+        artist: 'Killages',
+        url: 'https://open.spotify.com/track/5bNdfJmlzBnLJXtFEfBGnn'
+      },
+      {
+        type: 'memory',
+        label: 'The answer to today’s question',
+        text: 'Story 2—the newspaper appearance—was made up. The eighteenth birthday in the air and the September birthday at Eleon both really happened.'
+      }
+    ]
   }
 };
+
