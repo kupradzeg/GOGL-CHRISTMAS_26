@@ -245,6 +245,33 @@ const DAYS = {
         text: 'Story 2—the newspaper appearance—was made up. The eighteenth birthday in the air and the September birthday at Eleon both really happened.'
       }
     ]
+  },
+  9: {
+    "title": "A Little Crêpe Break",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "A small break, whenever you feel like one. This one comes with crêpes, Momo. ♡"
+      },
+      {
+        "type": "voucher",
+        "title": "Homemade Crêpes, on Gogl",
+        "text": "Whenever you feel like crêpes, place your order with Gogl.\n\nSame-day delivery is available for orders placed before 11:59 AM that day."
+      },
+      {
+        "type": "georgian",
+        "word": "შესვენება",
+        "pronunciation": "shesveneba",
+        "meaning": "A break · Eine Pause",
+        "text": "For whenever you feel like taking one."
+      },
+      {
+        "type": "song",
+        "title": "Красиво",
+        "artist": "Valery Meladze",
+        "url": "https://open.spotify.com/track/2MyudvgW2G1c8zlpzPvpZl"
+      }
+    ]
   }
 };
 
