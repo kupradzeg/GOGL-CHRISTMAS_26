@@ -45,7 +45,30 @@ const QUESTIONS = {
     answer: 2,
     wrongAnswerText: 'That one really happened. Try another story.'
   },
-  9: { text: 'How many lives is a cat said to have?', answer: 9, hint: 'A very lucky cat.' },
+  9: {
+    "title": "A Georgian plot twist",
+    "text": "A Georgian child is shouting “Mama!” Who are they calling?",
+    "choices": [
+      {
+        "title": "Their mother",
+        "text": ""
+      },
+      {
+        "title": "Their father",
+        "text": ""
+      },
+      {
+        "title": "Their grandmother",
+        "text": ""
+      },
+      {
+        "title": "Whoever has the snacks",
+        "text": ""
+      }
+    ],
+    "answer": 2,
+    "wrongAnswerText": "Not quite—try another answer."
+  },
   10: { text: 'How many full months passed between November 10 and December 10?', answer: 1, hint: 'November 10 to December 10.' },
   11: { text: 'What is 5 + 6?', answer: 11, hint: 'Add them together.' },
   12: { text: 'How many months are in one year?', answer: 12, hint: 'January to December.' },
@@ -250,8 +273,13 @@ const DAYS = {
     "title": "A Little Crêpe Break",
     "blocks": [
       {
+        "type": "fact",
+        "label": "The answer to today’s question",
+        "text": "In Georgian, mama (მამა) means dad, and deda (დედა) means mum. Apparently, a different alphabet wasn’t enough—we had to rearrange the parents too."
+      },
+      {
         "type": "note",
-        "text": "A small break, whenever you feel like one. This one comes with crêpes, Momo. ♡"
+        "text": "A small break, whenever you feel like one. This one comes with crêpes."
       },
       {
         "type": "voucher",
