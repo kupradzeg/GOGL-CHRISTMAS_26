@@ -270,28 +270,23 @@ const DAYS = {
     ]
   },
   9: {
-    "title": "A Little Crêpe Break",
+    "title": "A Little Crêpe Treat",
     "blocks": [
       {
-        "type": "fact",
-        "label": "The answer to today’s question",
-        "text": "In Georgian, mama (მამა) means dad, and deda (დედა) means mum. Apparently, a different alphabet wasn’t enough—we had to rearrange the parents too."
-      },
-      {
         "type": "note",
-        "text": "A small break, whenever you feel like one. This one comes with crêpes."
+        "text": "A small treat, whenever you feel like one. This one comes with crêpes."
       },
       {
         "type": "voucher",
-        "title": "Homemade Crêpes, on Gogl",
-        "text": "Whenever you feel like crêpes, place your order with Gogl.\n\nSame-day delivery is available for orders placed before 11:59 AM that day."
+        "title": "Homemade Crêpes",
+        "text": "Whenever you feel like crêpes, send me a message.\n\nSame-day delivery is available for orders placed before 11:59 AM that day."
       },
       {
         "type": "georgian",
-        "word": "შესვენება",
-        "pronunciation": "shesveneba",
-        "meaning": "A break · Eine Pause",
-        "text": "For whenever you feel like taking one."
+        "word": "გემრიელი",
+        "pronunciation": "gemrieli",
+        "meaning": "Delicious · Lecker",
+        "text": "For something that tastes good."
       },
       {
         "type": "song",
