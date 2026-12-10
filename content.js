@@ -69,7 +69,34 @@ const QUESTIONS = {
     "answer": 2,
     "wrongAnswerText": "Not quite—try another answer."
   },
-  10: { text: 'How many full months passed between November 10 and December 10?', answer: 1, hint: 'November 10 to December 10.' },
+  10: {
+    "title": "A question of authority",
+    "text": "Who apparently had the authority to declare us a couple?",
+    "choices": [
+      {
+        "title": "A Deutsche Bahn employee",
+        "text": "",
+        "wrongAnswerText": "Deutsche Bahn? We’d still be waiting for confirmation."
+      },
+      {
+        "title": "A matcha barista",
+        "text": "",
+        "wrongAnswerText": "The barista’s jurisdiction ended at the matcha."
+      },
+      {
+        "title": "A Chinese baker",
+        "text": ""
+      },
+      {
+        "title": "A bartender in Erlangen",
+        "text": "",
+        "wrongAnswerText": "That would have been a very unusual item on the drinks menu. Try again."
+      }
+    ],
+    "answer": 3,
+    "hint": "Their main job involved dough. The matchmaking department was a surprise.",
+    "wrongAnswerText": "The relationship paperwork says otherwise. Try again."
+  },
   11: { text: 'What is 5 + 6?', answer: 11, hint: 'Add them together.' },
   12: { text: 'How many months are in one year?', answer: 12, hint: 'January to December.' },
   13: { text: 'Which number is traditionally considered unlucky when it falls on a Friday?', answer: 13, hint: 'Between 12 and 14.' },
@@ -297,7 +324,7 @@ const DAYS = {
     ]
   },
   10: {
-    "title": "One Month, Officially",
+    "title": "An Abstract Approach",
     "blocks": [
       {
         "type": "note",

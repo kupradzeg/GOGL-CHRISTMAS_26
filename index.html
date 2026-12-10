@@ -216,7 +216,7 @@ dialog h2{font-size:2.35rem}
 @keyframes fortune-unfold{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.fortune-cookie,.fortune-cookie .cookie-left,.fortune-cookie .cookie-right{transition:none}.fortune-slip:not([hidden]){animation:none}}
 </style>
-<script src="content.js?v=20261210" defer></script>
+<script src="content.js?v=20261210-2" defer></script>
 </head>
 <body>
 <div class="snowfall" aria-hidden="true"></div>
@@ -572,7 +572,8 @@ function showQuiz(n){
   const raw=hasChoices?form.querySelector('input[name="storyAnswer"]:checked')?.value:input.value.trim();
   if(!/^-?\d+$/.test(raw||'')){feedback.textContent=hasChoices?'Choose a story first.':'Try a whole number.';return;}
   if(Number(raw)!==q.answer){
-   feedback.textContent=q.wrongAnswerText||'Not quite! Try again, you’ve got this. ♡';
+   const choiceFeedback=hasChoices?q.choices[Number(raw)-1]?.wrongAnswerText:null;
+   feedback.textContent=choiceFeedback||q.wrongAnswerText||'Not quite! Try again, you’ve got this. ♡';
    if(input)input.select();
    return;
   }
