@@ -295,6 +295,28 @@ const DAYS = {
         "url": "https://open.spotify.com/track/2MyudvgW2G1c8zlpzPvpZl"
       }
     ]
+  },
+  10: {
+    "title": "One Month, Officially",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Your wrapping skills remain really, really good. Meanwhile, mine have taken a more abstract direction. As for the box, please treat its advertising as fiction."
+      },
+      {
+        "type": "georgian",
+        "word": "საჩუქარი",
+        "pronunciation": "sachukari",
+        "meaning": "A gift · Ein Geschenk",
+        "text": "A useful word for December."
+      },
+      {
+        "type": "song",
+        "title": "World in My Eyes",
+        "artist": "LOUDspeakers",
+        "url": "https://open.spotify.com/track/76o25bqUXa2FxgYjyxwWDG"
+      }
+    ]
   }
 };
 
