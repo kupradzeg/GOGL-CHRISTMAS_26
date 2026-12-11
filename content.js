@@ -378,11 +378,11 @@ const DAYS = {
     ]
   },
   11: {
-    "title": "Friday, Finally",
+    "title": "Fri-nally, Dinner",
     "blocks": [
       {
         "type": "note",
-        "text": "Friday has finally turned up. Today’s package is for taking it easy, and tonight’s plans are already sorted. Further information is being withheld in the interests of unnecessary suspense."
+        "text": "Happy Friday! A little something to help you unwind, and dinner at mine tonight. The cooking should be better than the wrapping."
       },
       {
         "type": "georgian",
