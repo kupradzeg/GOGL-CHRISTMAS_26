@@ -97,7 +97,39 @@ const QUESTIONS = {
     "hint": "Their main job involved dough. The matchmaking department was a surprise.",
     "wrongAnswerText": "The relationship paperwork says otherwise. Try again."
   },
-  11: { text: 'What is 5 + 6?', answer: 11, hint: 'Add them together.' },
+  11: {
+    "title": "A little book question",
+    "text": "What is my favourite book by a non-Georgian author?",
+    "choices": [
+      {
+        "title": "The Master and Margarita",
+        "text": "Mikhail Bulgakov",
+        "wrongAnswerText": "The talking cat makes a strong case, but try another title."
+      },
+      {
+        "title": "The Brothers Karamazov",
+        "text": "Fyodor Dostoevsky"
+      },
+      {
+        "title": "1984",
+        "text": "George Orwell",
+        "wrongAnswerText": "Big Brother is watching. He suggests another answer."
+      },
+      {
+        "title": "Crime and Punishment",
+        "text": "Fyodor Dostoevsky",
+        "wrongAnswerText": "Right author, wrong existential crisis."
+      },
+      {
+        "title": "The Little Prince",
+        "text": "Antoine de Saint-Exupéry",
+        "wrongAnswerText": "A lovely planet to visit. The answer is on a different shelf."
+      }
+    ],
+    "answer": 2,
+    "hint": "Think Dostoevsky, a complicated family, and a book that definitely wasn’t trying to be a light beach read.",
+    "wrongAnswerText": "A good title, but a different favourite. Try again."
+  },
   12: { text: 'How many months are in one year?', answer: 12, hint: 'January to December.' },
   13: { text: 'Which number is traditionally considered unlucky when it falls on a Friday?', answer: 13, hint: 'Between 12 and 14.' },
   14: { text: 'How many days make two weeks?', answer: 14, hint: '7 times 2.' },
@@ -342,6 +374,28 @@ const DAYS = {
         "title": "World in My Eyes",
         "artist": "LOUDspeakers",
         "url": "https://open.spotify.com/track/76o25bqUXa2FxgYjyxwWDG"
+      }
+    ]
+  },
+  11: {
+    "title": "Friday, Finally",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Friday has finally turned up. Today’s package is for taking it easy, and tonight’s plans are already sorted. Further information is being withheld in the interests of unnecessary suspense."
+      },
+      {
+        "type": "georgian",
+        "word": "მყუდრო",
+        "pronunciation": "mqudro",
+        "meaning": "Cosy · Gemütlich",
+        "text": "For a cosy place or a comfortable atmosphere."
+      },
+      {
+        "type": "song",
+        "title": "Meama Collect (Sea of Emotions)",
+        "artist": "Nini Nutsubidze, Janngo, Giorgi Gigashvili",
+        "url": "https://open.spotify.com/track/1K8bPXZYeoax6YknuXztv1"
       }
     ]
   }
