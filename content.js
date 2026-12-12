@@ -404,7 +404,7 @@ const DAYS = {
     "blocks": [
       {
         "type": "note",
-        "text": "Have fun with your friends today! Today’s gifts are fully physical—hopefully useful whenever you next feel like baking something and accidentally decorating the kitchen with flour."
+        "text": "Have fun with your friends today! Today’s gifts are fully physical and hopefully useful whenever you next feel like baking something."
       }
     ]
   }
