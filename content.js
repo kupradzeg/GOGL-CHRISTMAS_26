@@ -131,7 +131,34 @@ const QUESTIONS = {
     "wrongAnswerText": "A good title, but a different favourite. Try again."
   },
   12: { text: 'How many months are in one year?', answer: 12, hint: 'January to December.' },
-  13: { text: 'Which number is traditionally considered unlucky when it falls on a Friday?', answer: 13, hint: 'Between 12 and 14.' },
+  13: {
+    "title": "Before the first bite",
+    "text": "How do you traditionally eat khinkali?",
+    "choices": [
+      {
+        "title": "With a fork",
+        "text": "",
+        "wrongAnswerText": "Please don’t stab the soup."
+      },
+      {
+        "title": "With your hands",
+        "text": ""
+      },
+      {
+        "title": "With chopsticks",
+        "text": "",
+        "wrongAnswerText": "An impressive way to make dinner unnecessarily difficult."
+      },
+      {
+        "title": "With a spoon",
+        "text": "",
+        "wrongAnswerText": "The soup already has its own edible bowl. Try again."
+      }
+    ],
+    "answer": 2,
+    "hint": "The little dough knot makes a handy handle.",
+    "wrongAnswerText": "The khinkali would like you to reconsider your equipment."
+  },
   14: { text: 'How many days make two weeks?', answer: 14, hint: '7 times 2.' },
   15: { text: 'What is 3 times 5?', answer: 15, hint: 'Three groups of five.' },
   16: { text: 'On which day of December does Gogl leave for Georgia?', answer: 16, hint: 'Six days after our one-month anniversary.' },
