@@ -407,6 +407,27 @@ const DAYS = {
         "text": "Have fun with your friends today! Today’s gifts are fully physical and hopefully useful whenever you next feel like baking something."
       }
     ]
+  },
+  13: {
+    "title": "Khinkali Sunday",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Today, the khinkali promises finally become edible."
+      },
+      {
+        "type": "georgian",
+        "word": "ცომი",
+        "pronunciation": "tsomi",
+        "meaning": "Dough · Teig"
+      },
+      {
+        "type": "song",
+        "title": "Let Me Take You to the Sun",
+        "artist": "Delegation",
+        "url": "https://open.spotify.com/track/7n5r9bQEgdXpsGKvqq98sV"
+      }
+    ]
   }
 };
 
