@@ -160,7 +160,6 @@ const QUESTIONS = {
     "wrongAnswerText": "The khinkali would like you to reconsider your equipment."
   },
   14: { text: 'How many days make two weeks?', answer: 14, hint: '7 times 2.' },
-  15: { text: 'What is 3 times 5?', answer: 15, hint: 'Three groups of five.' },
   16: { text: 'On which day of December does Gogl leave for Georgia?', answer: 16, hint: 'Six days after our one-month anniversary.' },
   17: { text: 'How many letters are in the modern Georgian alphabet?', answer: 33, hint: 'Three more than thirty.' },
   18: { text: 'How many minutes are in half an hour?', answer: 30, hint: 'Half of sixty.' },
@@ -453,6 +452,16 @@ const DAYS = {
         "title": "Let Me Take You to the Sun",
         "artist": "Delegation",
         "url": "https://open.spotify.com/track/7n5r9bQEgdXpsGKvqq98sV"
+      }
+    ]
+  },
+  15: {
+    "title": "Something New",
+    "skipQuestion": true,
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Hope you like the tea! Time to try something new—because why not?"
       }
     ]
   }
