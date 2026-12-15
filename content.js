@@ -159,8 +159,7 @@ const QUESTIONS = {
     "hint": "The little dough knot makes a handy handle.",
     "wrongAnswerText": "The khinkali would like you to reconsider your equipment."
   },
-  14: { text: 'How many days make two weeks?', answer: 14, hint: '7 times 2.' },
-  16: {
+  15: {
     "title": "A little anime question",
     "text": "Which anime is my favourite?",
     "choices": [
@@ -487,7 +486,7 @@ const DAYS = {
       }
     ]
   },
-  15: {
+  14: {
     "title": "Something New",
     "skipQuestion": true,
     "blocks": [
@@ -497,7 +496,7 @@ const DAYS = {
       }
     ]
   },
-  16: {
+  15: {
     "title": "Ramen Ready",
     "blocks": [
       {

@@ -216,7 +216,7 @@ dialog h2{font-size:2.35rem}
 @keyframes fortune-unfold{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.fortune-cookie,.fortune-cookie .cookie-left,.fortune-cookie .cookie-right{transition:none}.fortune-slip:not([hidden]){animation:none}}
 </style>
-<script src="content.js?v=20261216-2" defer></script>
+<script src="content.js?v=20261215-moved" defer></script>
 </head>
 <body>
 <div class="snowfall" aria-hidden="true"></div>
@@ -240,6 +240,20 @@ const $=id=>document.getElementById(id);
 if(typeof CALENDAR==='undefined'||typeof DAYS==='undefined'||typeof QUESTIONS==='undefined'){$('calendar').textContent='The calendar content could not be loaded. Please check content.js.';return;}
 const cfg=CALENDAR, days=DAYS, modal=$('modal');
 const key=`gogl-gifts-solved-${cfg.year}`;let opened=new Set();if(cfg.previewDay===null){try{opened=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}}
+// Keep saved opening progress with the gifts moved from 15 to 14 and 16 to 15.
+if(cfg.previewDay===null){
+ try{
+  const moveKey=key+'-tea14-ramen15-v1';
+  if(localStorage.getItem(moveKey)!=='done'){
+   const teaWasOpened=opened.has(15),ramenWasOpened=opened.has(16);
+   opened.delete(15);opened.delete(16);
+   if(teaWasOpened)opened.add(14);
+   if(ramenWasOpened)opened.add(15);
+   localStorage.setItem(key,JSON.stringify([...opened]));
+   localStorage.setItem(moveKey,'done');
+  }
+ }catch{}
+}
 const symbols=['✳','❋','☾','❄','✿','✧'];const labels={note:'A little note',song:'Your tiny soundtrack',quote:'A thought from Gogl’s overthinking brain',memory:'A little memory',photo:'A moment in pictures',fact:'Did you know?',georgian:'A little Georgian',question:'A question for you',voucher:'A little voucher',link:'Something to discover',pet:'A tiny new friend',delivery:'Special delivery',prediction:'Momo’s official prediction',crossword:'A little puzzle',fortune:'A little prediction'};
 function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
 function renderPet(parent){
