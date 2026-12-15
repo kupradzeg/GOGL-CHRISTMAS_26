@@ -160,7 +160,39 @@ const QUESTIONS = {
     "wrongAnswerText": "The khinkali would like you to reconsider your equipment."
   },
   14: { text: 'How many days make two weeks?', answer: 14, hint: '7 times 2.' },
-  16: { text: 'On which day of December does Gogl leave for Georgia?', answer: 16, hint: 'Six days after our one-month anniversary.' },
+  16: {
+    "title": "A little anime question",
+    "text": "Which anime is my favourite?",
+    "choices": [
+      {
+        "title": "Death Note",
+        "text": "",
+        "wrongAnswerText": "Great stationery. Different favourite."
+      },
+      {
+        "title": "Demon Slayer",
+        "text": "",
+        "wrongAnswerText": "Strong sword work. Wrong favourite."
+      },
+      {
+        "title": "Attack on Titan",
+        "text": ""
+      },
+      {
+        "title": "Fullmetal Alchemist: Brotherhood",
+        "text": "",
+        "wrongAnswerText": "The alchemy hasn’t produced the right answer. Try again."
+      },
+      {
+        "title": "Naruto",
+        "text": "",
+        "wrongAnswerText": "Excellent ramen connection. Still not my favourite."
+      }
+    ],
+    "answer": 3,
+    "hint": "Very big walls. Even bigger problems.",
+    "wrongAnswerText": "A good guess, but a different favourite."
+  },
   17: { text: 'How many letters are in the modern Georgian alphabet?', answer: 33, hint: 'Three more than thirty.' },
   18: { text: 'How many minutes are in half an hour?', answer: 30, hint: 'Half of sixty.' },
   19: { text: 'What is the next prime number after 17?', answer: 19, hint: 'Skip the even number.' },
@@ -462,6 +494,28 @@ const DAYS = {
       {
         "type": "note",
         "text": "Hope you like the tea! Time to try something new—because why not?"
+      }
+    ]
+  },
+  16: {
+    "title": "Ramen Ready",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Enjoy your ramen evening with your friend! Today’s gift is for this noodle occasion—or the next one."
+      },
+      {
+        "type": "georgian",
+        "word": "წვნიანი",
+        "pronunciation": "tsvniani",
+        "meaning": "Soup · Suppe",
+        "text": "A useful word for a ramen evening."
+      },
+      {
+        "type": "song",
+        "title": "Mirage",
+        "artist": "Creepy Nuts",
+        "url": "https://open.spotify.com/track/3GVNp2UgIp2TN3ra67cxdg"
       }
     ]
   }
