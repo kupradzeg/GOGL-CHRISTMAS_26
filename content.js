@@ -502,14 +502,14 @@ const DAYS = {
     "blocks": [
       {
         "type": "note",
-        "text": "Enjoy your ramen evening with your friend! Today’s gift is for this noodle occasion—or the next one."
+        "text": "Enjoy your ramen tonight! I thought I’d stick to the theme. Twice."
       },
       {
         "type": "georgian",
-        "word": "წვნიანი",
-        "pronunciation": "tsvniani",
-        "meaning": "Soup · Suppe",
-        "text": "A useful word for a ramen evening."
+        "word": "კიდევ",
+        "pronunciation": "kidev",
+        "meaning": "More / again · Mehr / nochmal",
+        "text": "For when you’d happily have another helping."
       },
       {
         "type": "song",
