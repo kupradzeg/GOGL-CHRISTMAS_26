@@ -517,6 +517,28 @@ const DAYS = {
         "url": "https://open.spotify.com/track/3GVNp2UgIp2TN3ra67cxdg"
       }
     ]
+  },
+  16: {
+    "title": "A Little Company",
+    "skipQuestion": true,
+    "blocks": [
+      {
+        "type": "note",
+        "text": "I’m not in Germany anymore, but at least I left you a cute potato."
+      },
+      {
+        "type": "georgian",
+        "word": "კარგი",
+        "pronunciation": "kargi",
+        "meaning": "Good / okay · Gut / okay"
+      },
+      {
+        "type": "song",
+        "title": "I'm On My Way",
+        "artist": "Soft Eject",
+        "url": "https://open.spotify.com/track/6Fm4rtJdRmgCXz7SgRREfC"
+      }
+    ]
   }
 };
 
