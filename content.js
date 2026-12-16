@@ -192,6 +192,34 @@ const QUESTIONS = {
     "hint": "Very big walls. Even bigger problems.",
     "wrongAnswerText": "A good guess, but a different favourite."
   },
+  16: {
+    "title": "A little backstory",
+    "text": "When did I decide to study electrical engineering?",
+    "choices": [
+      {
+        "title": "In primary school",
+        "text": "",
+        "wrongAnswerText": "An impressively early career plan. Unfortunately, not mine."
+      },
+      {
+        "title": "During my exchange year in the US",
+        "text": ""
+      },
+      {
+        "title": "Just before applying to university",
+        "text": "",
+        "wrongAnswerText": "That would have been cutting it a little fine. I had decided earlier."
+      },
+      {
+        "title": "After starting a different degree",
+        "text": "",
+        "wrongAnswerText": "A plot twist we didn’t actually have. Try again."
+      }
+    ],
+    "answer": 2,
+    "hint": "The decision involved a different time zone.",
+    "wrongAnswerText": "Wrong chapter of the story. Try again."
+  },
   17: { text: 'How many letters are in the modern Georgian alphabet?', answer: 33, hint: 'Three more than thirty.' },
   18: { text: 'How many minutes are in half an hour?', answer: 30, hint: 'Half of sixty.' },
   19: { text: 'What is the next prime number after 17?', answer: 19, hint: 'Skip the even number.' },
@@ -520,7 +548,6 @@ const DAYS = {
   },
   16: {
     "title": "A Little Company",
-    "skipQuestion": true,
     "blocks": [
       {
         "type": "note",
