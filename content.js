@@ -220,7 +220,34 @@ const QUESTIONS = {
     "hint": "The decision involved a different time zone.",
     "wrongAnswerText": "Wrong chapter of the story. Try again."
   },
-  17: { text: 'How many letters are in the modern Georgian alphabet?', answer: 33, hint: 'Three more than thirty.' },
+  17: {
+    "title": "A little Georgian geography",
+    "text": "Which region of Georgia am I from?",
+    "choices": [
+      {
+        "title": "Imereti",
+        "text": "",
+        "wrongAnswerText": "A good guess. My family would like to request a correction."
+      },
+      {
+        "title": "Kakheti",
+        "text": "",
+        "wrongAnswerText": "Excellent wine. Wrong address."
+      },
+      {
+        "title": "Guria",
+        "text": ""
+      },
+      {
+        "title": "Samegrelo",
+        "text": "",
+        "wrongAnswerText": "Close on the map. Try one more stop."
+      }
+    ],
+    "answer": 3,
+    "hint": "Western Georgia. Five letters.",
+    "wrongAnswerText": "Right country, wrong region. Try again."
+  },
   18: { text: 'How many minutes are in half an hour?', answer: 30, hint: 'Half of sixty.' },
   19: { text: 'What is the next prime number after 17?', answer: 19, hint: 'Skip the even number.' },
   20: { text: 'How many fingers and toes does a person typically have in total?', answer: 20, hint: 'Ten plus ten.' },
@@ -564,6 +591,28 @@ const DAYS = {
         "title": "I'm On My Way",
         "artist": "Soft Eject",
         "url": "https://open.spotify.com/track/6Fm4rtJdRmgCXz7SgRREfC"
+      }
+    ]
+  },
+  17: {
+    "title": "Room for One More",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "I figured your room could always use one more of these."
+      },
+      {
+        "type": "georgian",
+        "word": "დილა",
+        "pronunciation": "dila",
+        "meaning": "Morning · Morgen"
+      },
+      {
+        "type": "song",
+        "label": "A playlist for today",
+        "title": "Breakfast soundtrack",
+        "text": "The one I usually put on while we make and eat breakfast.",
+        "url": "https://open.spotify.com/playlist/7DoAZG4tMzxg5X1Sd6RnYL"
       }
     ]
   }
