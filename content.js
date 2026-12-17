@@ -248,7 +248,34 @@ const QUESTIONS = {
     "hint": "Western Georgia. Five letters.",
     "wrongAnswerText": "Right country, wrong region. Try again."
   },
-  18: { text: 'How many minutes are in half an hour?', answer: 30, hint: 'Half of sixty.' },
+  18: {
+    "title": "A little backstory",
+    "text": "Which city was I born in?",
+    "choices": [
+      {
+        "title": "Tbilisi",
+        "text": "",
+        "wrongAnswerText": "The capital can’t take credit for everything."
+      },
+      {
+        "title": "Batumi",
+        "text": ""
+      },
+      {
+        "title": "Kutaisi",
+        "text": "",
+        "wrongAnswerText": "A perfectly good city. Wrong birth certificate."
+      },
+      {
+        "title": "Ozurgeti",
+        "text": "",
+        "wrongAnswerText": "Yesterday’s geography is doing its best. Still the wrong city."
+      }
+    ],
+    "answer": 2,
+    "hint": "Think Black Sea coast.",
+    "wrongAnswerText": "Right country, wrong birth certificate. Try again."
+  },
   19: { text: 'What is the next prime number after 17?', answer: 19, hint: 'Skip the even number.' },
   20: { text: 'How many fingers and toes does a person typically have in total?', answer: 20, hint: 'Ten plus ten.' },
   21: { text: 'How many days make three weeks?', answer: 21, hint: '3 times 7.' },
@@ -613,6 +640,27 @@ const DAYS = {
         "title": "Breakfast soundtrack",
         "text": "The one I usually put on while we make and eat breakfast.",
         "url": "https://open.spotify.com/playlist/7DoAZG4tMzxg5X1Sd6RnYL"
+      }
+    ]
+  },
+  18: {
+    "title": "An Unusual Menu",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Is it pizza? A taco? Cheese? Maybe all at once? Who knows."
+      },
+      {
+        "type": "georgian",
+        "word": "თამაში",
+        "pronunciation": "tamashi",
+        "meaning": "Game / play · Spiel / Spielen"
+      },
+      {
+        "type": "song",
+        "title": "Paradise (Sarajishvili)",
+        "artist": "Nini Nutsubidze, Giorgi Gigashvili, Janngo",
+        "url": "https://open.spotify.com/track/313CFtjNZdT2M59UKOCBCo"
       }
     ]
   }
