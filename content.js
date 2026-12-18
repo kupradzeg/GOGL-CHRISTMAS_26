@@ -276,7 +276,34 @@ const QUESTIONS = {
     "hint": "Think Black Sea coast.",
     "wrongAnswerText": "Right country, wrong birth certificate. Try again."
   },
-  19: { text: 'What is the next prime number after 17?', answer: 19, hint: 'Skip the even number.' },
+  19: {
+    "title": "A Georgian Christmas question",
+    "text": "What is the traditional Georgian Christmas tree from Guria, made from hazelnut wood, called?",
+    "choices": [
+      {
+        "title": "Churchkhela",
+        "text": "",
+        "wrongAnswerText": "Excellent snack. Unreliable tree."
+      },
+      {
+        "title": "Chonguri",
+        "text": "",
+        "wrongAnswerText": "That one has strings. Much more useful for a song."
+      },
+      {
+        "title": "Chichilaki",
+        "text": ""
+      },
+      {
+        "title": "Alilo",
+        "text": "",
+        "wrongAnswerText": "Festive, yes. Considerably harder to put in a tree stand."
+      }
+    ],
+    "answer": 3,
+    "hint": "The name begins with two matching syllables.",
+    "wrongAnswerText": "A festive guess. Try another name."
+  },
   20: { text: 'How many fingers and toes does a person typically have in total?', answer: 20, hint: 'Ten plus ten.' },
   21: { text: 'How many days make three weeks?', answer: 21, hint: '3 times 7.' },
   22: { text: 'What is 11 + 11?', answer: 22, hint: 'Double eleven.' },
@@ -661,6 +688,28 @@ const DAYS = {
         "title": "Paradise (Sarajishvili)",
         "artist": "Nini Nutsubidze, Giorgi Gigashvili, Janngo",
         "url": "https://open.spotify.com/track/313CFtjNZdT2M59UKOCBCo"
+      }
+    ]
+  },
+  19: {
+    "title": "A Very Subtle Reminder",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Hydration is key. Your boyfriend has apparently become a reminder app."
+      },
+      {
+        "type": "georgian",
+        "word": "დალიე",
+        "pronunciation": "dalie",
+        "meaning": "Drink! · Trink!"
+      },
+      {
+        "type": "song",
+        "title": "Menatreba",
+        "artist": "Irakli Charkviani",
+        "text": "The first song I sang to you on guitar. This time, the original version.",
+        "url": "https://open.spotify.com/track/1LazNHRhzZUL7NoSEMcckj"
       }
     ]
   }
