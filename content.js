@@ -696,7 +696,7 @@ const DAYS = {
     "blocks": [
       {
         "type": "note",
-        "text": "Hydration is key. Your boyfriend has apparently become a reminder app."
+        "text": "Hydration is key."
       },
       {
         "type": "georgian",
@@ -708,7 +708,7 @@ const DAYS = {
         "type": "song",
         "title": "Menatreba",
         "artist": "Irakli Charkviani",
-        "text": "The first song I sang to you on guitar. This time, the original version.",
+        "text": "The first song I sang to you on guitar. Time to give the original a fair audition.",
         "url": "https://open.spotify.com/track/1LazNHRhzZUL7NoSEMcckj"
       }
     ]
