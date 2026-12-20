@@ -304,7 +304,34 @@ const QUESTIONS = {
     "hint": "The name begins with two matching syllables.",
     "wrongAnswerText": "A festive guess. Try another name."
   },
-  20: { text: 'How many fingers and toes does a person typically have in total?', answer: 20, hint: 'Ten plus ten.' },
+  20: {
+    "title": "Today’s travel plans",
+    "text": "Where am I travelling today?",
+    "choices": [
+      {
+        "title": "Gudauri",
+        "text": "",
+        "wrongAnswerText": "Right idea, wrong mountain plans."
+      },
+      {
+        "title": "Mestia",
+        "text": "",
+        "wrongAnswerText": "A strong snow guess. Different destination."
+      },
+      {
+        "title": "Kazbegi",
+        "text": "",
+        "wrongAnswerText": "Excellent scenery. Different itinerary."
+      },
+      {
+        "title": "Bakuriani",
+        "text": ""
+      }
+    ],
+    "answer": 4,
+    "hint": "Nine letters. I’ll be needing warmer socks.",
+    "wrongAnswerText": "Good destination. Different ticket. Try again."
+  },
   21: { text: 'How many days make three weeks?', answer: 21, hint: '3 times 7.' },
   22: { text: 'What is 11 + 11?', answer: 22, hint: 'Double eleven.' },
   23: { text: 'How many gifts come before the final gift in this calendar?', answer: 23, hint: '24 minus one.' },
@@ -710,6 +737,27 @@ const DAYS = {
         "artist": "Irakli Charkviani",
         "text": "The first song I sang to you on guitar. Time to give the original a fair audition.",
         "url": "https://open.spotify.com/track/1LazNHRhzZUL7NoSEMcckj"
+      }
+    ]
+  },
+  20: {
+    "title": "A Little Christmas",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "A little Christmas spirit from me to you."
+      },
+      {
+        "type": "georgian",
+        "word": "მთა",
+        "pronunciation": "mta",
+        "meaning": "Mountain · Berg"
+      },
+      {
+        "type": "song",
+        "title": "Mountain at My Gates",
+        "artist": "Foals",
+        "url": "https://open.spotify.com/track/3f7OyfSoDbQC0LRDQiytPp"
       }
     ]
   }
