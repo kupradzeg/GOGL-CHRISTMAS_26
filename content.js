@@ -332,7 +332,34 @@ const QUESTIONS = {
     "hint": "Nine letters. I’ll be needing warmer socks.",
     "wrongAnswerText": "Good destination. Different ticket. Try again."
   },
-  21: { text: 'How many days make three weeks?', answer: 21, hint: '3 times 7.' },
+  21: {
+    "title": "A Georgian New Year question",
+    "text": "What do Georgians call the first guest to enter a home in the New Year, believed to bring good luck?",
+    "choices": [
+      {
+        "title": "Tamada",
+        "text": "",
+        "wrongAnswerText": "Already planning the toasts? Different responsibility."
+      },
+      {
+        "title": "Mekvle",
+        "text": ""
+      },
+      {
+        "title": "Mezobeli",
+        "text": "",
+        "wrongAnswerText": "That’s the neighbour. Living next door doesn’t automatically qualify them."
+      },
+      {
+        "title": "Tovlis Babua",
+        "text": "",
+        "wrongAnswerText": "A very festive guess. He’s busy with the presents."
+      }
+    ],
+    "answer": 2,
+    "hint": "Six letters. Starts with M.",
+    "wrongAnswerText": "A good guest. Different title. Try again."
+  },
   22: { text: 'What is 11 + 11?', answer: 22, hint: 'Double eleven.' },
   23: { text: 'How many gifts come before the final gift in this calendar?', answer: 23, hint: '24 minus one.' },
   24: { text: 'How many full calendar days have passed from October 6 to December 24?', answer: 79, hint: 'The date counter at the top tells you on Christmas Eve.' }
@@ -758,6 +785,28 @@ const DAYS = {
         "title": "Mountain at My Gates",
         "artist": "Foals",
         "url": "https://open.spotify.com/track/3f7OyfSoDbQC0LRDQiytPp"
+      }
+    ]
+  },
+  21: {
+    "title": "One More for the Collection",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "+1"
+      },
+      {
+        "type": "georgian",
+        "word": "ბიჭი",
+        "pronunciation": "bichi",
+        "meaning": "Boy / guy · Junge / Typ",
+        "text": "**Bichi** means “a boy / a guy.” **Bicho** (ბიჭო) is the form you use when speaking directly to him.\n\n**Momenatre, bicho!** (მომენატრე, ბიჭო!) — “I’ve missed you!”\n\nJust like **Momenatre, gogo**, but addressed to a guy."
+      },
+      {
+        "type": "song",
+        "title": "Yours & Mine",
+        "artist": "Zimmer90",
+        "url": "https://open.spotify.com/track/2nRra8cH1734aiodtOWWzF"
       }
     ]
   }
