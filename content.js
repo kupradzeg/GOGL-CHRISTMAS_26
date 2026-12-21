@@ -360,7 +360,34 @@ const QUESTIONS = {
     "hint": "Six letters. Starts with M.",
     "wrongAnswerText": "A good guest. Different title. Try again."
   },
-  22: { text: 'What is 11 + 11?', answer: 22, hint: 'Double eleven.' },
+  22: {
+    "title": "A little sporting history",
+    "text": "Which of these have I never tried?",
+    "choices": [
+      {
+        "title": "Georgian traditional dancing",
+        "text": "",
+        "wrongAnswerText": "That one’s real. There was actual choreography involved."
+      },
+      {
+        "title": "Karate as a kid",
+        "text": "",
+        "wrongAnswerText": "Little me did, in fact, try karate."
+      },
+      {
+        "title": "Baseball",
+        "text": ""
+      },
+      {
+        "title": "Rugby",
+        "text": "",
+        "wrongAnswerText": "Also real. A very different kind of choreography."
+      }
+    ],
+    "answer": 3,
+    "hint": "My US exchange year left at least one gap in my sporting CV.",
+    "wrongAnswerText": "One of these is still missing from my sporting CV. Try again."
+  },
   23: { text: 'How many gifts come before the final gift in this calendar?', answer: 23, hint: '24 minus one.' },
   24: { text: 'How many full calendar days have passed from October 6 to December 24?', answer: 79, hint: 'The date counter at the top tells you on Christmas Eve.' }
 };
@@ -807,6 +834,27 @@ const DAYS = {
         "title": "Yours & Mine",
         "artist": "Zimmer90",
         "url": "https://open.spotify.com/track/2nRra8cH1734aiodtOWWzF"
+      }
+    ]
+  },
+  22: {
+    "title": "An Unlikely Pair",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "One for tomorrow. One for the approximately infinite khinkali we’ll make in the future."
+      },
+      {
+        "type": "georgian",
+        "word": "გემო",
+        "pronunciation": "gemo",
+        "meaning": "Taste / flavour · Geschmack"
+      },
+      {
+        "type": "song",
+        "title": "გვიანი სერენადა · Gviani Serenada",
+        "artist": "Jgufi Kvela, Zura Javakhia",
+        "url": "https://open.spotify.com/track/2W4Aoh68IgotB1HKiXL4F5"
       }
     ]
   }
