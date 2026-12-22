@@ -904,12 +904,6 @@ const DAYS = {
         "artist": "Глюк'oZa · Glukoza",
         "text": "One of my childhood favourites. If Glukoza is new to you, have a look at her music videos on YouTube too.",
         "url": "https://open.spotify.com/track/0BNaeTJj7AsI3zenCGSVqI"
-      },
-      {
-        "type": "link",
-        "label": "The music video",
-        "title": "Watch on YouTube ↗",
-        "url": "https://www.youtube.com/watch?v=fkOtn_o4XNU"
       }
     ]
   }
