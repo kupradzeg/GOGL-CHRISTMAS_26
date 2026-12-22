@@ -388,7 +388,34 @@ const QUESTIONS = {
     "hint": "My US exchange year left at least one gap in my sporting CV.",
     "wrongAnswerText": "One of these is still missing from my sporting CV. Try again."
   },
-  23: { text: 'How many gifts come before the final gift in this calendar?', answer: 23, hint: '24 minus one.' },
+  23: {
+    "title": "A sweet Georgian question",
+    "text": "What is the Georgian sweet made with grape juice and walnuts or hazelnuts, nicknamed “Georgian Snickers”?",
+    "choices": [
+      {
+        "title": "Gozinaki",
+        "text": "",
+        "wrongAnswerText": "The nuts fit. The honey has led you down a different snack route."
+      },
+      {
+        "title": "Churchkhela",
+        "text": ""
+      },
+      {
+        "title": "Pelamushi",
+        "text": "",
+        "wrongAnswerText": "Good grape instincts. Now add a string of nuts."
+      },
+      {
+        "title": "Tklapi",
+        "text": "",
+        "wrongAnswerText": "A very flat guess. This snack has more dimensions."
+      }
+    ],
+    "answer": 2,
+    "hint": "Nuts on a string, wearing a grape-juice coat.",
+    "wrongAnswerText": "A good snack. Different sweet. Try again."
+  },
   24: { text: 'How many full calendar days have passed from October 6 to December 24?', answer: 79, hint: 'The date counter at the top tells you on Christmas Eve.' }
 };
 
@@ -855,6 +882,34 @@ const DAYS = {
         "title": "გვიანი სერენადა · Gviani Serenada",
         "artist": "Jgufi Kvela, Zura Javakhia",
         "url": "https://open.spotify.com/track/2W4Aoh68IgotB1HKiXL4F5"
+      }
+    ]
+  },
+  23: {
+    "title": "Pengi Peng!",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Pengi peng! Any spelling mistakes in the letter are regional dialect."
+      },
+      {
+        "type": "georgian",
+        "word": "თოვლი",
+        "pronunciation": "tovli",
+        "meaning": "Snow · Schnee"
+      },
+      {
+        "type": "song",
+        "title": "Снег идет · Sneg Idyot",
+        "artist": "Глюк'oZa · Glukoza",
+        "text": "One of my childhood favourites. If Glukoza is new to you, have a look at her music videos on YouTube too.",
+        "url": "https://open.spotify.com/track/0BNaeTJj7AsI3zenCGSVqI"
+      },
+      {
+        "type": "link",
+        "label": "The music video",
+        "title": "Watch on YouTube ↗",
+        "url": "https://www.youtube.com/watch?v=fkOtn_o4XNU"
       }
     ]
   }
