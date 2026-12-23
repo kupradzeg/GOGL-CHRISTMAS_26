@@ -956,9 +956,9 @@ const DAYS = {
       },
       {
         "type": "song",
-        "title": "Blue Christmas",
-        "artist": "Elvis Presley",
-        "url": "https://open.spotify.com/track/3QiAAp20rPC3dcAtKtMaqQ"
+        "title": "ტექნომაგია · Kung Fu Junkie \"Sci Fi\" Remix",
+        "artist": "Underskyz, Vinda Folio, Kung Fu Junkie",
+        "url": "https://open.spotify.com/track/2ROp8i8tpxtJ6BlYbcxGhA"
       }
     ]
   }
