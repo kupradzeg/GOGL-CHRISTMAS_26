@@ -416,7 +416,6 @@ const QUESTIONS = {
     "hint": "Nuts on a string, wearing a grape-juice coat.",
     "wrongAnswerText": "A good snack. Different sweet. Try again."
   },
-  24: { text: 'How many full calendar days have passed from October 6 to December 24?', answer: 79, hint: 'The date counter at the top tells you on Christmas Eve.' }
 };
 
 const DAYS = {
@@ -904,6 +903,27 @@ const DAYS = {
         "artist": "Глюк'oZa · Glukoza",
         "text": "One of my childhood favourites. If Glukoza is new to you, have a look at her music videos on YouTube too.",
         "url": "https://open.spotify.com/track/0BNaeTJj7AsI3zenCGSVqI"
+      }
+    ]
+  },
+  24: {
+    "title": "Merry Christmas!",
+    "skipQuestion": true,
+    "blocks": [
+      {
+        "type": "sticker",
+        "src": "photos/christmas-kiss.gif",
+        "alt": "A little animated sticker of a couple sharing a kiss."
+      },
+      {
+        "type": "note",
+        "text": "A little Christmas kiss for now. Our main gift exchange is on January 7th, as agreed."
+      },
+      {
+        "type": "georgian",
+        "word": "შობა",
+        "pronunciation": "shoba",
+        "meaning": "Christmas · Weihnachten"
       }
     ]
   }
