@@ -12,6 +12,8 @@ const CALENDAR = {
   signature: 'Because it is better late than never Momo ♡',
   // Set to a number 0–24 to test locally. Set back to null before publishing.
   previewDay: null,
+  // Open the final gift at midnight in Georgia (three hours early in Germany).
+  finalDayOpensAt: '2026-12-24T00:00:00+04:00',
   specialDays: [6, 10, 16, 24]
 };
 
@@ -416,6 +418,34 @@ const QUESTIONS = {
     "hint": "Nuts on a string, wearing a grape-juice coat.",
     "wrongAnswerText": "A good snack. Different sweet. Try again."
   },
+  24: {
+    "title": "One last Georgian question",
+    "text": "Which city is known as Georgia’s first capital?",
+    "choices": [
+      {
+        "title": "Kutaisi",
+        "text": "",
+        "wrongAnswerText": "Plenty of royal history there, but a different capital."
+      },
+      {
+        "title": "Mtskheta",
+        "text": ""
+      },
+      {
+        "title": "Tbilisi",
+        "text": "",
+        "wrongAnswerText": "Current capital: correct. First capital: try again."
+      },
+      {
+        "title": "Batumi",
+        "text": "",
+        "wrongAnswerText": "My birthplace makes another appearance. Still the wrong city."
+      }
+    ],
+    "answer": 2,
+    "hint": "It’s near Tbilisi, and the name packs quite a few consonants into the beginning.",
+    "wrongAnswerText": "Good guess. Think a little further back in Georgian history."
+  }
 };
 
 const DAYS = {
@@ -908,7 +938,6 @@ const DAYS = {
   },
   24: {
     "title": "Merry Christmas!",
-    "skipQuestion": true,
     "blocks": [
       {
         "type": "sticker",
@@ -924,6 +953,12 @@ const DAYS = {
         "word": "შობა",
         "pronunciation": "shoba",
         "meaning": "Christmas · Weihnachten"
+      },
+      {
+        "type": "song",
+        "title": "Blue Christmas",
+        "artist": "Elvis Presley",
+        "url": "https://open.spotify.com/track/3QiAAp20rPC3dcAtKtMaqQ"
       }
     ]
   }

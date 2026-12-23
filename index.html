@@ -216,7 +216,7 @@ dialog h2{font-size:2.35rem}
 @keyframes fortune-unfold{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.fortune-cookie,.fortune-cookie .cookie-left,.fortune-cookie .cookie-right{transition:none}.fortune-slip:not([hidden]){animation:none}}
 </style>
-<script src="content.js?v=20261224-christmas" defer></script>
+<script src="content.js?v=20261224-finale" defer></script>
 </head>
 <body>
 <div class="snowfall" aria-hidden="true"></div>
@@ -348,7 +348,7 @@ function renderPet(parent){
 }
 function safeURL(value,photo=false){if(typeof value!=='string'||!value.trim())return null;try{const u=new URL(value,location.href);if(u.protocol==='https:'||u.protocol==='http:'||(photo&&u.protocol==='file:'&&location.protocol==='file:'))return u.href;}catch{}return null;}
 function dateParts(now=new Date()){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:cfg.timeZone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));}
-function available(now=new Date()){if(Number.isInteger(cfg.previewDay))return Math.max(0,Math.min(24,cfg.previewDay));const {year,month,day}=dateParts(now);if(year<cfg.year||(year===cfg.year&&month<12))return 0;if(year>cfg.year)return 24;return Math.min(24,day);}
+function available(now=new Date()){if(Number.isInteger(cfg.previewDay))return Math.max(0,Math.min(24,cfg.previewDay));const finalOpen=Date.parse(cfg.finalDayOpensAt||'');if(Number.isFinite(finalOpen)&&now.getTime()>=finalOpen)return 24;const {year,month,day}=dateParts(now);if(year<cfg.year||(year===cfg.year&&month<12))return 0;if(year>cfg.year)return 24;return Math.min(24,day);}
 function ready(n){return Array.isArray(days[n]?.blocks)&&days[n].blocks.length>0&&(days[n].skipQuestion===true||(typeof QUESTIONS[n]?.text==='string'&&Number.isSafeInteger(QUESTIONS[n]?.answer)));}
 function datingDays(now=new Date()){const {year,month,day}=dateParts(now);const [y,m,d]=cfg.firstDate.split('-').map(Number);return Math.max(0,Math.round((Date.UTC(year,month-1,day)-Date.UTC(y,m-1,d))/86400000));}
 function updateCounter(){$('datingDays').textContent=datingDays();}
